@@ -7,6 +7,21 @@ import { getOfficialPublicUrl } from "../config/site";
 export default function CandidateConversionDock() {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
+
+  // Step aside while the site footer is on screen so its links stay clickable.
+  useEffect(() => {
+    const check = () => {
+      const footer = document.getElementById("site-footer");
+      setAtFooter(Boolean(footer && footer.getBoundingClientRect().top < window.innerHeight));
+    };
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
 
   useEffect(() => {
     const updateVisibility = (hasUser = Boolean(auth.currentUser)) => {
@@ -27,7 +42,7 @@ export default function CandidateConversionDock() {
     };
   }, []);
 
-  if (!visible || dismissed) return null;
+  if (!visible || dismissed || atFooter) return null;
 
   const dismiss = () => {
     sessionStorage.setItem("aijobs_candidate_conversion_dismissed", "1");

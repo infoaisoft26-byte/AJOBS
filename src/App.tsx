@@ -105,6 +105,7 @@ import Header from "@/components/Header";
 import LandingPage from "@/components/PremiumCandidateHomepage";
 import LegalModal from "@/components/LegalModal";
 import CandidateConversionDock from "@/components/CandidateConversionDock";
+import PublicFooter from "@/components/PublicFooter";
 import UnpublishedSection, { UNPUBLISHED_SECTIONS } from "@/components/UnpublishedSection";
 import OfficialContactDock from "@/components/OfficialContactDock";
 import { type BackgroundMode } from "@/components/ThreeDBackground";
@@ -1349,6 +1350,8 @@ function MainAppContent() {
           )}
         </ErrorBoundary>
       </main>
+
+      {["home", "how-it-works", "jobs", "public-jobs"].includes(activeView) && <PublicFooter />}
 
       {/* Auth Overlay Modal */}
       {authMode && (
