@@ -34,6 +34,7 @@ import { parsePaymentThreat, logChatSessionAndMessage } from "./server/chatServi
 import { handleUnifiedAgentRequest } from "./server/unifiedAgentService.js";
 import { sendGoogleIndexingNotification } from "./server/googleIndexingService.js";
 import emailRoutes from "./server/emailRoutes.js";
+import { handleAdminProfileRepairRoute } from "./server/adminProfileRepairRoute.js";
 import { dispatchEmail, sendTemplatedEmail, sendCandidateWelcomeEmail } from "./server/emailService.js";
 import kycRoutes from "./server/kycRoutes.js";
 import leadRoutes from "./server/leadRoutes.js";
@@ -4888,51 +4889,7 @@ app.get("/api/admin/role-audit-logs", async (req, res) => {
 
 // Bootstrap Super Admin
 app.post("/api/bootstrap-superadmin", async (req, res) => {
-  try {
-    const { email, password, name } = req.body;
-    if (!email || !password) {
-      return res.status(400).json({ success: false, error: "Email and password are required." });
-    }
-    const adminDb = getFirestoreDb();
-    const adminAuth = getFirebaseAuth();
-
-    let userRecord;
-    try {
-      userRecord = await adminAuth.getUserByEmail(email);
-    } catch (e) {
-      userRecord = await adminAuth.createUser({
-        email,
-        password,
-        displayName: name || "Super Admin Desk",
-        emailVerified: true
-      });
-    }
-
-    await adminAuth.setCustomUserClaims(userRecord.uid, { role: "super_admin" });
-
-    const profile = {
-      uid: userRecord.uid,
-      email: userRecord.email,
-      name: name || userRecord.displayName || "Super Admin",
-      role: "super_admin",
-      status: "active",
-      createdAt: new Date().toISOString(),
-      lastLogin: new Date().toISOString()
-    };
-
-    await adminDb.collection("users").doc(userRecord.uid).set(profile, { merge: true });
-    await adminDb.collection("admins").doc(userRecord.uid).set({
-      uid: userRecord.uid,
-      name: profile.name,
-      level: "Super Admin",
-      status: "active"
-    }, { merge: true });
-
-    return res.json({ success: true, message: "Super Admin account initialized successfully.", uid: userRecord.uid });
-  } catch (err: any) {
-    console.error("Bootstrap superadmin error:", err);
-    return res.status(500).json({ success: false, error: err.message });
-  }
+  await handleAdminProfileRepairRoute(req, res);
 });
 
 // Admin Account Creation (Requires Super Admin)
