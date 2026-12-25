@@ -86,9 +86,11 @@
     { "source": "/robots.txt", "destination": "/api/index" },
     { "source": "/join", "destination": "/join/index.html" },
     { "source": "/join/", "destination": "/join/index.html" },
+    { "source": "/welcome", "destination": "/welcome/index.html" },
+    { "source": "/welcome/", "destination": "/welcome/index.html" },
     { "source": "/jobs", "destination": "/index.html" },
     { "source": "/jobs/:path*", "destination": "/api/index" },
     { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/((?!api/|assets/|join$|join/|hire\\.html$|hire-admin\\.html$|hire-workspace\\.html$|firebase-applet-config\\.json$|ads\\.txt$|robots\\.txt$|sitemap\\.xml$|job-sitemap\\.xml$).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|join$|join/|welcome$|welcome/|hire\\.html$|hire-admin\\.html$|hire-workspace\\.html$|firebase-applet-config\\.json$|ads\\.txt$|robots\\.txt$|sitemap\\.xml$|job-sitemap\\.xml$).*)", "destination": "/index.html" }
   ]
 }

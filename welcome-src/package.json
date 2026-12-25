@@ -1,0 +1,14 @@
+{
+  "name": "aijobs-welcome",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && rm -rf ../public/welcome && cp -r dist ../public/welcome"
+  },
+  "devDependencies": { "vite": "^8.0.0" },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
+    "three": "^0.180.0"
+  }
+}
