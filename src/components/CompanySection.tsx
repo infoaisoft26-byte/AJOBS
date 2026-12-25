@@ -37,7 +37,6 @@ export default function CompanySection({ pageType, onClose, setActiveCompanyPage
     facebook: "https://facebook.com/aijobs",
     instagram: "https://www.instagram.com/aijobs1_official/",
     linkedin: "https://linkedin.com/company/aijobs",
-    youtube: "https://youtube.com/aijobs",
     twitter: "https://twitter.com/aijobs",
     telegram: "https://t.me/aijobs",
     whatsapp: "https://wa.me/919324773994"
@@ -430,8 +429,8 @@ export default function CompanySection({ pageType, onClose, setActiveCompanyPage
                 {/* Google Maps Embed (Static/Dynamic placeholder map layout) */}
                 <div className="bg-neutral-950 border border-white/5 rounded-2xl overflow-hidden h-44 relative">
                   <iframe 
-                    title="Prestige Trade Tower Google Map"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d3887.653457161642!2d77.59103091526435!3d12.98125801804245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae16790b957e8d%3A0x6d90df8bb03bbfd6!2sPrestige%20Trade%20Tower!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin" 
+                    title="Office location map"
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(companySettings.address)}&output=embed`}
                     className="w-full h-full border-0 grayscale opacity-75"
                     allowFullScreen={false} 
                     loading="lazy"
@@ -1025,10 +1024,12 @@ export default function CompanySection({ pageType, onClose, setActiveCompanyPage
         {/* Dynamic Page Footer */}
         <div className="p-4 border-t border-white/5 bg-[#010103] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-center">
           <span className="text-[10px] text-gray-500 font-mono">
-            &copy; 2026 {companySettings.companyName}. All Rights Reserved • GSTIN: {companySettings.gstNumber}
+            &copy; {new Date().getFullYear()} {companySettings.companyName}. All Rights Reserved{companySettings.gstNumber ? ` • GSTIN: ${companySettings.gstNumber}` : ""}
           </span>
           <div className="flex flex-wrap justify-center gap-3">
-            {Object.keys(socialLinks).map((soc) => (
+            {Object.keys(socialLinks)
+              .filter((soc) => socialLinks[soc] && !/youtube\.com\/aijobs\/?$/i.test(socialLinks[soc]))
+              .map((soc) => (
               <a 
                 key={soc} 
                 href={socialLinks[soc]} 

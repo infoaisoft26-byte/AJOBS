@@ -328,7 +328,7 @@ export default function LegalModal({ docType, onClose }: LegalModalProps) {
         {/* Footer */}
         <div className="p-4 border-t border-white/5 bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-center">
           <span className="text-[10px] text-gray-500 font-mono">
-            &copy; {establishedYear} {companyName}. All Rights Reserved.
+            &copy; {new Date().getFullYear()} {companyName}. All Rights Reserved.
           </span>
           <button
             onClick={onClose}

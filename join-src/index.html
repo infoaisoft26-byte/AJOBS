@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      /* This project serves registration only; every other route goes to the main site. */
+      (function () {
+        var h = location.hostname, p = location.pathname;
+        if (h === "www.aijobs1.in") { location.replace("https://aijobs1.in" + p + location.search); return; }
+        var ok = /^\/((register|join)\/?)?(index\.html)?$/.test(p) || p.indexOf("/api/websites/") === 0;
+        if (!ok) location.replace("https://aijobs1.in");
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create your account | AIJOBS</title>
+    <meta name="description" content="Create your AIJOBS account as a job seeker or recruiter." />
+    <meta name="theme-color" content="#1D4ED8" />
+    <link rel="canonical" href="https://aijobs1.in/join/" />
+    <link rel="icon" href="./icon.png" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="brand">
+        <a class="logo" href="https://aijobs1.in"><img src="./icon.png" alt="" width="44" height="44" /><span>AIJOBS</span></a>
+        <div class="pitch">
+          <p class="tag">Find Smarter. Hire Faster.</p>
+          <h2 id="pitch-title">Your next role starts with one account.</h2>
+          <p id="pitch-body">Register once and use the same login across AIJOBS.</p>
+        </div>
+        <a class="site" href="https://aijobs1.in">aijobs1.in</a>
+      </aside>
+
+      <section class="panel">
+        <div class="card">
+          <h1>Create your account</h1>
+          <p class="sub">Join AIJOBS as a job seeker or a recruiter.</p>
+          <noscript><p class="msg error">Please enable JavaScript to register.</p></noscript>
+          <form id="form" novalidate>
+            <fieldset class="roles">
+              <legend>I am a</legend>
+              <label><input type="radio" name="role" value="candidate" checked /><span>Job Seeker</span></label>
+              <label><input type="radio" name="role" value="recruiter" /><span>Recruiter</span></label>
+            </fieldset>
+            <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" maxlength="80" /><small id="name-error"></small></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" /><small id="email-error"></small></div>
+            <div class="field"><label for="mobile">Mobile number</label><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" /><small id="mobile-error"></small></div>
+            <div class="row">
+              <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="hint" /><small id="password-error"></small></div>
+              <div class="field"><label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" /><small id="confirm-error"></small></div>
+            </div>
+            <div class="pwline"><span id="hint">At least 8 characters, with a letter and a number.</span><button type="button" id="toggle" aria-pressed="false">Show</button></div>
+            <div class="field terms">
+              <label><input id="terms" name="terms" type="checkbox" /><span>I agree to the <a href="https://aijobs1.in/terms" target="_blank" rel="noopener">Terms and Conditions</a> and <a href="https://aijobs1.in/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+              <small id="terms-error"></small>
+            </div>
+            <div id="status" class="msg" role="alert" hidden></div>
+            <button id="submit" class="cta" type="submit" disabled>Create Account</button>
+          </form>
+          <p class="login">Already have an account? <a id="login" href="https://aijobs1.in/candidate-login">Login</a></p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

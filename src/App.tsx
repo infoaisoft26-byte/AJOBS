@@ -105,6 +105,9 @@ import Header from "@/components/Header";
 import LandingPage from "@/components/PremiumCandidateHomepage";
 import LegalModal from "@/components/LegalModal";
 import CandidateConversionDock from "@/components/CandidateConversionDock";
+import { NotFoundView } from "@/components/ErrorViews";
+import PublicFooter from "@/components/PublicFooter";
+import UnpublishedSection, { UNPUBLISHED_SECTIONS } from "@/components/UnpublishedSection";
 import OfficialContactDock from "@/components/OfficialContactDock";
 import { type BackgroundMode } from "@/components/ThreeDBackground";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -189,6 +192,20 @@ function ProtectedRoute({
   }
 
   return <>{children}</>;
+}
+
+// Paths without their own route above that existing links and dashboards still use.
+// They keep the previous behaviour (home / role redirect) instead of showing "not found".
+const OTHER_APP_PATHS = [
+  "/index.html", "/unsubscribe", "/dashboard", "/applications", "/signup", "/invite",
+  "/careers", "/support", "/security", "/refund", "/access-error",
+];
+const APP_PATH_PREFIXES = [
+  "/admin", "/superadmin", "/super_admin", "/candidate", "/recruiter", "/employer",
+  "/consultancy", "/internal", "/hrms", "/hire", "/agreements", "/interviews", "/payments", "/resume",
+];
+function isKnownAppPath(path: string) {
+  return OTHER_APP_PATHS.includes(path) || APP_PATH_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 }
 
 function MainAppContent() {
@@ -324,7 +341,13 @@ function MainAppContent() {
       }
     };
 
-    const currentMeta = metaMap[activeView] || metaMap.home;
+    const currentMeta = activeView === "not-found"
+      ? { title: "Page not found | AIJOBS", desc: "The page you requested does not exist." }
+      : metaMap[activeView] || metaMap.home;
+    document.querySelector('meta[name="robots"]')?.setAttribute(
+      "content",
+      activeView === "not-found" ? "noindex" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    );
     document.title = currentMeta.title;
 
     // Track dynamic page view
@@ -460,7 +483,8 @@ function MainAppContent() {
     const searchParams = new URLSearchParams(window.location.search);
     const searchJobId = searchParams.get("jobId");
 
-    const routePath = (p: string) => {
+    const routePath = (rawPath: string) => {
+      const p = rawPath.replace(/\/+$/, "") || "/";
       if (p === "/candidate-register" || p === "/candidate/register" || p === "/register") {
         setActiveView("candidate-register");
       } else if (searchJobId) {
@@ -526,6 +550,8 @@ function MainAppContent() {
         setActiveView("login");
       } else if (p === "/") {
         setActiveView("home");
+      } else if (!isKnownAppPath(p)) {
+        setActiveView("not-found");
       }
     };
 
@@ -553,6 +579,15 @@ function MainAppContent() {
       document.body.style.color = "#f9fafb";
     }
     showToast(`Interface switched to ${nextTheme} mode`, "info", 1500);
+  };
+
+  // Header and homepage menu entries. "For Employers" has its own page at /hire.
+  const openCompanyPage = (page: string) => {
+    if (page === "employers") {
+      window.location.assign("/hire");
+      return;
+    }
+    setActiveCompanyPage(page);
   };
 
   const handleLogout = async () => {
@@ -889,7 +924,8 @@ function MainAppContent() {
     "portal-login",
     "portal-role-login",
     "employer-landing",
-    "hire"
+    "hire",
+    "not-found"
   ].includes(activeView);
 
   return (
@@ -921,6 +957,7 @@ function MainAppContent() {
               showToast("Please authenticate to access recruitment dashboard", "warning");
             }
           }}
+          onOpenCompanyPage={openCompanyPage}
           theme={theme}
           toggleTheme={toggleTheme}
           threeDMode={threeDMode}
@@ -953,7 +990,9 @@ function MainAppContent() {
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="w-full min-h-full"
               >
-                {activeView === "unsubscribe" ? (
+                {activeView === "not-found" ? (
+                  <NotFoundView onBackToHome={() => { window.history.pushState({}, "", "/"); setActiveView("home"); }} />
+                ) : activeView === "unsubscribe" ? (
                   <Suspense fallback={<GeneralLoading />}>
                     <UnsubscribeViewLazy />
                   </Suspense>
@@ -1066,7 +1105,7 @@ function MainAppContent() {
                       }
                     }}
                     setActiveView={setActiveView}
-                    onOpenCompanyPage={(page) => setActiveCompanyPage(page)}
+                    onOpenCompanyPage={openCompanyPage}
                     onSelectJob={(jobId) => setActiveView(`job-details-${jobId}`)}
                     onOpenAuth={(mode, role) => {
                       setAuthRole(role);
@@ -1339,6 +1378,8 @@ function MainAppContent() {
         </ErrorBoundary>
       </main>
 
+      {["home", "how-it-works", "jobs", "public-jobs"].includes(activeView) && <PublicFooter />}
+
       {/* Auth Overlay Modal */}
       {authMode && (
         <Suspense fallback={null}>
@@ -1357,7 +1398,19 @@ function MainAppContent() {
       {/* Cookie Consent Banner */}
       <CookieConsent />
 
-      {activeCompanyPage && (
+      {activeCompanyPage && UNPUBLISHED_SECTIONS[activeCompanyPage] && (
+        <UnpublishedSection
+          title={UNPUBLISHED_SECTIONS[activeCompanyPage]}
+          onClose={() => setActiveCompanyPage(null)}
+          onBrowseJobs={() => {
+            setActiveCompanyPage(null);
+            window.history.pushState({}, "", "/jobs");
+            setActiveView("public-jobs");
+          }}
+        />
+      )}
+
+      {activeCompanyPage && !UNPUBLISHED_SECTIONS[activeCompanyPage] && (
         <Suspense fallback={null}>
           <CompanySectionLazy
             pageType={activeCompanyPage}

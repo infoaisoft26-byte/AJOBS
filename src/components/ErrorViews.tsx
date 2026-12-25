@@ -16,10 +16,10 @@ export function NotFoundView({ onBackToHome }: ErrorViewProps) {
         </div>
 
         <h2 className="text-3xl font-extrabold tracking-tight mb-2 text-white">
-          Destination Offline
+          Page not found
         </h2>
         <p className="text-gray-400 text-sm mb-6 leading-relaxed">
-          The quadrant or recruitment interface you requested does not exist or has been refactored under our active production pipelines.
+          The page you are looking for does not exist or has moved.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -29,7 +29,7 @@ export function NotFoundView({ onBackToHome }: ErrorViewProps) {
             className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition-all duration-200 cursor-pointer shadow-lg shadow-blue-600/20"
           >
             <Home className="w-4 h-4" />
-            Home Base
+            Back to home
           </button>
         </div>
       </div>

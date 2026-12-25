@@ -7,6 +7,21 @@ import { getOfficialPublicUrl } from "../config/site";
 export default function CandidateConversionDock() {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
+
+  // Step aside while the site footer is on screen so its links stay clickable.
+  useEffect(() => {
+    const check = () => {
+      const footer = document.getElementById("site-footer");
+      setAtFooter(Boolean(footer && footer.getBoundingClientRect().top < window.innerHeight));
+    };
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
 
   useEffect(() => {
     const updateVisibility = (hasUser = Boolean(auth.currentUser)) => {
@@ -27,7 +42,7 @@ export default function CandidateConversionDock() {
     };
   }, []);
 
-  if (!visible || dismissed) return null;
+  if (!visible || dismissed || atFooter) return null;
 
   const dismiss = () => {
     sessionStorage.setItem("aijobs_candidate_conversion_dismissed", "1");
@@ -44,7 +59,7 @@ export default function CandidateConversionDock() {
         <button
           type="button"
           onClick={dismiss}
-          className="absolute right-3 top-3 rounded-full border border-white/10 bg-white/5 p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-white"
+          className="absolute right-3 top-3 z-10 rounded-full border border-white/10 bg-white/5 p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-white"
           aria-label="Dismiss registration prompt"
         >
           <X className="h-4 w-4" />
