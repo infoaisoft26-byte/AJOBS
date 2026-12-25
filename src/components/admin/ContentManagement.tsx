@@ -40,7 +40,7 @@ export default function ContentManagement({
   const [socialFb, setSocialFb] = useState("https://facebook.com/aijobs");
   const [socialIg, setSocialIg] = useState("https://www.instagram.com/aijobs1_official/");
   const [socialLi, setSocialLi] = useState("https://linkedin.com/company/aijobs");
-  const [socialYt, setSocialYt] = useState("https://youtube.com/aijobs");
+  const [socialYt, setSocialYt] = useState("");
   const [socialTw, setSocialTw] = useState("https://twitter.com/aijobs");
   const [socialTg, setSocialTg] = useState("https://t.me/aijobs");
   const [socialWa, setSocialWa] = useState("https://wa.me/919324773994");

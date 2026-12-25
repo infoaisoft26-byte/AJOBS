@@ -37,7 +37,6 @@ export default function CompanySection({ pageType, onClose, setActiveCompanyPage
     facebook: "https://facebook.com/aijobs",
     instagram: "https://www.instagram.com/aijobs1_official/",
     linkedin: "https://linkedin.com/company/aijobs",
-    youtube: "https://youtube.com/aijobs",
     twitter: "https://twitter.com/aijobs",
     telegram: "https://t.me/aijobs",
     whatsapp: "https://wa.me/919324773994"
@@ -1028,7 +1027,9 @@ export default function CompanySection({ pageType, onClose, setActiveCompanyPage
             &copy; {new Date().getFullYear()} {companySettings.companyName}. All Rights Reserved{companySettings.gstNumber ? ` • GSTIN: ${companySettings.gstNumber}` : ""}
           </span>
           <div className="flex flex-wrap justify-center gap-3">
-            {Object.keys(socialLinks).map((soc) => (
+            {Object.keys(socialLinks)
+              .filter((soc) => socialLinks[soc] && !/youtube\.com\/aijobs\/?$/i.test(socialLinks[soc]))
+              .map((soc) => (
               <a 
                 key={soc} 
                 href={socialLinks[soc]} 
