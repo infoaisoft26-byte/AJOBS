@@ -1025,7 +1025,7 @@ export default function CompanySection({ pageType, onClose, setActiveCompanyPage
         {/* Dynamic Page Footer */}
         <div className="p-4 border-t border-white/5 bg-[#010103] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-center">
           <span className="text-[10px] text-gray-500 font-mono">
-            &copy; {new Date().getFullYear()} {companySettings.companyName}. All Rights Reserved • GSTIN: {companySettings.gstNumber}
+            &copy; {new Date().getFullYear()} {companySettings.companyName}. All Rights Reserved{companySettings.gstNumber ? ` • GSTIN: ${companySettings.gstNumber}` : ""}
           </span>
           <div className="flex flex-wrap justify-center gap-3">
             {Object.keys(socialLinks).map((soc) => (
