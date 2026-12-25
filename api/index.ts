@@ -71,8 +71,8 @@ export default async function handler(req: any, res: any) {
     const handled = await handleAdminOnboardingApprovalRoute(req, res);
     if (handled || res.headersSent) return;
   }
-  if (path === "/api/admin-platform-insights" || path === "/api/consultancy-natural-search") {
-    const handled = await verifyAndInjectAbacIdentity(req, res, path);
+  if (["/api/admin-platform-insights", "/api/consultancy-natural-search"].includes(path.toLowerCase())) {
+    const handled = await verifyAndInjectAbacIdentity(req, res, path.toLowerCase());
     if (handled || res.headersSent) return;
   }
   if (path === "/api/agreements/send-otp") {
