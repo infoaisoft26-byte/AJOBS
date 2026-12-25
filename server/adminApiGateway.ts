@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { parse as parseUrl } from "url";
 import { getFirebaseAuth, getFirestoreDb } from "./firestoreHelper.js";
 
 type AccessLevel = "admin" | "superadmin";
@@ -98,12 +99,17 @@ async function resolveVerifiedAdmin(req: Request, res: Response, required: Acces
   }
 }
 
+// Compare the same canonical path the router resolves, not the raw request string.
+export function requiredAccessLevel(rawPath: string): AccessLevel | null {
+  const pathname = parseUrl(String(rawPath || "")).pathname || "";
+  let path = pathname.toLowerCase().replace(/\/{2,}/g, "/").replace(/\/+$/, "");
+  if (path.endsWith("/subscriptions/approve")) path = "/api/subscriptions/approve";
+  if (SUPERADMIN_ONLY.has(path)) return "superadmin";
+  return ADMIN_PROTECTED.has(path) ? "admin" : null;
+}
+
 export async function verifyAndInjectAdminIdentity(req: Request, res: Response, path: string): Promise<boolean> {
-  const required: AccessLevel | null = SUPERADMIN_ONLY.has(path)
-    ? "superadmin"
-    : ADMIN_PROTECTED.has(path)
-      ? "admin"
-      : null;
+  const required = requiredAccessLevel(path);
   if (!required) return false;
 
   const identity = await resolveVerifiedAdmin(req, res, required);
