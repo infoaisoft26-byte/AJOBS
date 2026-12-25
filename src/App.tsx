@@ -105,6 +105,7 @@ import Header from "@/components/Header";
 import LandingPage from "@/components/PremiumCandidateHomepage";
 import LegalModal from "@/components/LegalModal";
 import CandidateConversionDock from "@/components/CandidateConversionDock";
+import UnpublishedSection, { UNPUBLISHED_SECTIONS } from "@/components/UnpublishedSection";
 import OfficialContactDock from "@/components/OfficialContactDock";
 import { type BackgroundMode } from "@/components/ThreeDBackground";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -555,6 +556,15 @@ function MainAppContent() {
     showToast(`Interface switched to ${nextTheme} mode`, "info", 1500);
   };
 
+  // Header and homepage menu entries. "For Employers" has its own page at /hire.
+  const openCompanyPage = (page: string) => {
+    if (page === "employers") {
+      window.location.assign("/hire");
+      return;
+    }
+    setActiveCompanyPage(page);
+  };
+
   const handleLogout = async () => {
     try {
       clearUserSessionState();
@@ -921,6 +931,7 @@ function MainAppContent() {
               showToast("Please authenticate to access recruitment dashboard", "warning");
             }
           }}
+          onOpenCompanyPage={openCompanyPage}
           theme={theme}
           toggleTheme={toggleTheme}
           threeDMode={threeDMode}
@@ -1066,7 +1077,7 @@ function MainAppContent() {
                       }
                     }}
                     setActiveView={setActiveView}
-                    onOpenCompanyPage={(page) => setActiveCompanyPage(page)}
+                    onOpenCompanyPage={openCompanyPage}
                     onSelectJob={(jobId) => setActiveView(`job-details-${jobId}`)}
                     onOpenAuth={(mode, role) => {
                       setAuthRole(role);
@@ -1357,7 +1368,19 @@ function MainAppContent() {
       {/* Cookie Consent Banner */}
       <CookieConsent />
 
-      {activeCompanyPage && (
+      {activeCompanyPage && UNPUBLISHED_SECTIONS[activeCompanyPage] && (
+        <UnpublishedSection
+          title={UNPUBLISHED_SECTIONS[activeCompanyPage]}
+          onClose={() => setActiveCompanyPage(null)}
+          onBrowseJobs={() => {
+            setActiveCompanyPage(null);
+            window.history.pushState({}, "", "/jobs");
+            setActiveView("public-jobs");
+          }}
+        />
+      )}
+
+      {activeCompanyPage && !UNPUBLISHED_SECTIONS[activeCompanyPage] && (
         <Suspense fallback={null}>
           <CompanySectionLazy
             pageType={activeCompanyPage}
