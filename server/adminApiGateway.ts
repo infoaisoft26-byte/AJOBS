@@ -112,8 +112,12 @@ export async function verifyAndInjectAdminIdentity(req: Request, res: Response, 
   const required = requiredAccessLevel(path);
   if (!required) return false;
 
+  return !(await injectVerifiedAdmin(req, res, required));
+}
+
+async function injectVerifiedAdmin(req: Request, res: Response, required: AccessLevel): Promise<boolean> {
   const identity = await resolveVerifiedAdmin(req, res, required);
-  if (!identity) return true;
+  if (!identity) return false;
 
   req.body = req.body && typeof req.body === "object" ? req.body : {};
   Object.assign(req.body, {
@@ -129,7 +133,12 @@ export async function verifyAndInjectAdminIdentity(req: Request, res: Response, 
   req.headers["x-user-id"] = identity.uid;
   req.headers["x-user-email"] = identity.email;
   req.headers["x-user-role"] = identity.role;
-  return false;
+  return true;
+}
+
+// Route-level guard for routers that are mounted under several URL prefixes.
+export async function requireAdminSession(req: Request, res: Response, next: (err?: unknown) => void) {
+  if (await injectVerifiedAdmin(req, res, "admin")) next();
 }
 
 export const ADMIN_PROTECTED_PATHS = [...SUPERADMIN_ONLY, ...ADMIN_PROTECTED];

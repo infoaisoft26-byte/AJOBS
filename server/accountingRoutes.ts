@@ -11,22 +11,12 @@ import {
   isPeriodClosed
 } from "./accountingEngine.js";
 import { syncPaidPaymentOrdersToAccounting } from "./paymentFinanceSync.js";
+import { requireAdminSession } from "./adminApiGateway.js";
 
 const router = Router();
 
-// Middleware: Verify Admin Access
-function requireAdmin(req: any, res: any, next: any) {
-  const role = (req.headers["x-user-role"] || req.query.role || req.body?.role || "admin").toString().toLowerCase();
-  if (role !== "admin" && role !== "super_admin") {
-    return res.status(403).json({
-      success: false,
-      error: "Access Denied: Production Accounting and Finance module is strictly restricted to Admin and Super Admin roles."
-    });
-  }
-  next();
-}
-
-router.use(requireAdmin);
+// Every finance route requires a verified Firebase Admin session. Client-supplied role values are ignored.
+router.use(requireAdminSession);
 
 /**
  * GET /api/finance/dashboard

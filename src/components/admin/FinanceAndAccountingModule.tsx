@@ -24,6 +24,7 @@ import {
   History,
   FileSpreadsheet
 } from "lucide-react";
+import { auth } from "../../firebase";
 
 interface FinanceAndAccountingModuleProps {
   userRole?: string;
@@ -91,6 +92,12 @@ export const FinanceAndAccountingModule: React.FC<FinanceAndAccountingModuleProp
   const [reconciling, setReconciling] = useState(false);
   const [reconcileMessage, setReconcileMessage] = useState<string | null>(null);
 
+  // The finance API accepts only a verified Admin session token.
+  const authHeaders = async (extra: Record<string, string> = {}): Promise<Record<string, string>> => {
+    const token = await auth.currentUser?.getIdToken();
+    return token ? { ...extra, Authorization: `Bearer ${token}` } : extra;
+  };
+
   // Load All Financial Data
   const fetchFinanceData = async () => {
     if (!isAdmin) return;
@@ -98,7 +105,7 @@ export const FinanceAndAccountingModule: React.FC<FinanceAndAccountingModuleProp
     setError(null);
 
     try {
-      const headers = { "x-user-role": userRole };
+      const headers = await authHeaders();
 
       const [
         dashRes,
@@ -158,7 +165,7 @@ export const FinanceAndAccountingModule: React.FC<FinanceAndAccountingModuleProp
     setLoadingLedger(true);
     try {
       const res = await fetch(`/api/finance/ledger/${accountId}`, {
-        headers: { "x-user-role": userRole }
+        headers: await authHeaders()
       }).then(r => r.json());
 
       if (res.success) {
@@ -180,10 +187,7 @@ export const FinanceAndAccountingModule: React.FC<FinanceAndAccountingModuleProp
     try {
       const res = await fetch("/api/finance/expenses", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-user-role": userRole
-        },
+        headers: await authHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({
           ...expenseForm,
           adminUserId
@@ -221,10 +225,7 @@ export const FinanceAndAccountingModule: React.FC<FinanceAndAccountingModuleProp
     try {
       const res = await fetch("/api/finance/refunds/issue", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-user-role": userRole
-        },
+        headers: await authHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({
           ...refundForm,
           adminUserId
@@ -253,7 +254,7 @@ export const FinanceAndAccountingModule: React.FC<FinanceAndAccountingModuleProp
     try {
       const res = await fetch("/api/finance/reconcile", {
         method: "POST",
-        headers: { "x-user-role": userRole }
+        headers: await authHeaders()
       }).then(r => r.json());
 
       if (res.success) {
