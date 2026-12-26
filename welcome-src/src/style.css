@@ -25,3 +25,59 @@ footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;font-
 footer p{color:#8fa1c9;font-size:13px;margin:14px 0 0}
 @media(max-width:640px){.hero,#seekers,#recruiters{align-items:flex-end;padding-bottom:28px}.btn{flex:1 1 auto;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#scene,.btn{transition:none}}
+
+/* ---- Role imagery ---- */
+figure{margin:0}
+figure img,.card img{display:block;width:100%;height:100%;object-fit:cover}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Hero: three cards floating in perspective, beside the text. */
+.hero{justify-content:space-between;gap:40px;flex-direction:row-reverse}
+.hero .box{flex:0 1 560px}
+.collage{position:relative;flex:1 1 0;max-width:560px;aspect-ratio:1/.92;perspective:1100px;transform-style:preserve-3d;--px:0;--py:0;--sy:0}
+.collage figure,.portrait{aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#0b1736;border:1px solid rgba(186,230,253,.35);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 50px rgba(56,189,248,.18)}
+.collage figure{position:absolute;width:46%}
+.collage .c2{left:27%;top:8%;z-index:2;width:50%;transform:translate3d(calc(var(--px)*14px),calc(var(--py)*10px + var(--sy)*-30px),60px) rotateY(calc(var(--px)*7deg))}
+.collage .c1{left:0;top:22%;transform:translate3d(calc(var(--px)*6px),calc(var(--sy)*40px),0) rotateY(24deg) rotateZ(-5deg)}
+.collage .c3{right:0;top:0;transform:translate3d(calc(var(--px)*6px),calc(var(--sy)*-60px),0) rotateY(-24deg) rotateZ(5deg)}
+
+/* Seeker and recruiter portraits */
+#seekers,#recruiters{justify-content:space-between;gap:40px}
+.portrait{flex:0 0 min(420px,40vw);transform:perspective(1100px) rotateY(calc(var(--turn,.5)*28deg))}
+.portrait.right-turn{transform:perspective(1100px) rotateY(calc(var(--turn,.5)*-28deg))}
+@media(min-width:861px){#seekers{flex-direction:row-reverse}}
+
+/* Roles: a plain grid by default (no JavaScript, reduced motion, short screens). */
+#roles{display:block;min-height:0;padding:90px clamp(16px,5vw,64px) 60px}
+.head{text-align:center;max-width:900px;margin:0 auto 32px}
+.head h2{margin-bottom:8px}.head .tag{margin-bottom:8px}.note{margin:0;color:var(--muted);font-size:14px}
+.deck{list-style:none;margin:0 auto;padding:0;max-width:1180px;display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#0b1736;border:1px solid rgba(186,230,253,.3)}
+.cap{position:absolute;inset:auto 0 0;padding:56px 18px 14px;background:linear-gradient(transparent,rgba(5,11,30,.9) 38%,rgba(5,11,30,.97))}
+.cap h3{margin:0 0 4px;font-size:20px;line-height:1.2}
+.cap p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.cap a{display:inline-block;margin-top:6px;padding:8px 0;font-weight:800;font-size:14px;color:#bae6fd}
+.meter{display:none}
+
+/* Roles: scroll-driven 3D deck, switched on by roles.js. */
+#roles.flow{padding:0;height:520vh;height:520svh}
+.flow .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:76px 16px 20px}
+.flow .head{margin-bottom:14px;flex:none}
+.flow .deck{flex:1;min-height:0;display:block;position:relative;width:100%;perspective:1200px;transform-style:preserve-3d;container-type:size}
+.flow .card{position:absolute;left:50%;top:50%;width:min(380px,76cqw,80cqh);margin:0;will-change:transform,opacity;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(56,189,248,.16)}
+.flow .meter{display:block;flex:none;width:min(240px,60%);height:4px;margin:14px auto 0;border-radius:4px;background:rgba(186,230,253,.18)}
+.flow .meter span{display:block;height:100%;width:100%;border-radius:4px;background:var(--sky);transform-origin:left;transform:scaleX(0)}
+
+@media(max-width:860px){
+  .hero,#seekers,#recruiters{flex-direction:column;justify-content:flex-end;align-items:center;gap:18px;padding-bottom:28px}
+  .hero .box,#seekers .box,#recruiters .box{flex:none;width:100%}
+  .collage{flex:none;width:min(100%,420px,42svh)}
+  .portrait{flex:none;width:min(62%,300px,32svh)}
+}
+@media(max-width:640px){
+  .hero{padding-top:74px}
+  .flow .head h2{font-size:24px}
+  .cap{padding:44px 14px 10px}
+  .deck{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.collage,.portrait{--px:0!important;--py:0!important;--sy:0!important;--turn:0!important}}
