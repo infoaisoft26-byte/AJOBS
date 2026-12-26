@@ -1,5 +1,6 @@
 import "@fontsource-variable/plus-jakarta-sans";
 import "./style.css";
+import "./roles.js";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
