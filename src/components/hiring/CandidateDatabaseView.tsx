@@ -90,26 +90,7 @@ export default function CandidateDatabaseView({
   const [loading, setLoading] = useState(true);
   const [unlockedIds, setUnlockedIds] = useState<Set<string>>(new Set());
   const [shortlistedIds, setShortlistedIds] = useState<Set<string>>(new Set());
-  const [savedSearches, setSavedSearches] = useState<SavedCandidateSearch[]>([
-    {
-      id: "saved_1",
-      title: "Senior React Engineers (Bengaluru)",
-      query: "React TypeScript Next.js",
-      skills: ["React", "TypeScript"],
-      location: "Bengaluru",
-      createdAt: new Date().toLocaleDateString(),
-      matchCount: 14
-    },
-    {
-      id: "saved_2",
-      title: "Full Stack Node.js Architects",
-      query: "Node.js System Design Microservices",
-      skills: ["Node.js", "AWS", "PostgreSQL"],
-      location: "All Locations",
-      createdAt: new Date().toLocaleDateString(),
-      matchCount: 9
-    }
-  ]);
+  const [savedSearches, setSavedSearches] = useState<SavedCandidateSearch[]>([]);
 
   // Drawer / Details modal
   const [selectedCandidate, setSelectedCandidate] = useState<CandidateItem | null>(null);
@@ -130,18 +111,18 @@ export default function CandidateDatabaseView({
             id: d.id,
             uid: dat.uid || d.id,
             fullName: dat.fullName || dat.name || "Candidate",
-            targetRole: dat.targetRole || dat.currentDesignation || "Software Professional",
+            targetRole: dat.targetRole || dat.currentDesignation || "",
             email: dat.email,
             phone: dat.phone,
-            location: dat.preferredLocation || dat.location || "Bengaluru, Karnataka",
-            totalExperience: dat.totalExperience || "3.5 Years",
-            skills: Array.isArray(dat.skills) && dat.skills.length > 0 ? dat.skills : ["JavaScript", "React", "Node.js", "Problem Solving"],
-            education: typeof dat.education === "string" ? dat.education : "Bachelor of Technology",
+            location: dat.preferredLocation || dat.location || "",
+            totalExperience: dat.totalExperience || "",
+            skills: Array.isArray(dat.skills) && dat.skills.length > 0 ? dat.skills : [],
+            education: typeof dat.education === "string" ? dat.education : "",
             resumeUrl: dat.resumeUrl || null,
             resumeFileName: dat.resumeFileName || null,
-            aiScore: dat.resumeScore || Math.floor(88 + Math.random() * 10),
-            noticePeriod: dat.noticePeriod || "30 Days",
-            expectedSalary: "₹18,00,000",
+            aiScore: dat.resumeScore || 0,
+            noticePeriod: dat.noticePeriod || "",
+            expectedSalary: dat.expectedSalary || "",
             unlocked: false
           });
         });
@@ -158,16 +139,16 @@ export default function CandidateDatabaseView({
                   id: d.id,
                   uid: ud.uid || d.id,
                   fullName: ud.fullName || ud.name || "Candidate",
-                  targetRole: ud.targetRole || ud.designation || "Full Stack Engineer",
+                  targetRole: ud.targetRole || ud.designation || "",
                   email: ud.email,
                   phone: ud.phone,
-                  location: ud.location || ud.city || "Pune / Remote",
-                  totalExperience: ud.totalExperience || "4 Years",
-                  skills: Array.isArray(ud.skills) && ud.skills.length > 0 ? ud.skills : ["React", "TypeScript", "Tailwind CSS"],
-                  education: "B.Tech / B.E.",
+                  location: ud.location || ud.city || "",
+                  totalExperience: ud.totalExperience || "",
+                  skills: Array.isArray(ud.skills) && ud.skills.length > 0 ? ud.skills : [],
+                  education: "",
                   resumeUrl: ud.resumeUrl || null,
-                  aiScore: 92,
-                  noticePeriod: "15 Days",
+                  aiScore: ud.resumeScore || 0,
+                  noticePeriod: ud.noticePeriod || "",
                   unlocked: false
                 });
               }
@@ -175,71 +156,6 @@ export default function CandidateDatabaseView({
           } catch (e) {}
         }
 
-        // 3. Fallback verified candidates pool so recruiter always has high-caliber profiles
-        if (pool.length === 0) {
-          pool.push(
-            {
-              id: "verified_c1",
-              fullName: "Aarav Sharma",
-              targetRole: "Senior React & TypeScript Architect",
-              email: "aarav.sharma@domain.in",
-              phone: "+91 98765 43210",
-              location: "Bengaluru, Karnataka",
-              totalExperience: "5.5 Years",
-              skills: ["React", "TypeScript", "Next.js", "Node.js", "GraphQL", "AWS"],
-              education: "B.Tech Computer Science (NIT)",
-              aiScore: 96,
-              noticePeriod: "Immediate",
-              expectedSalary: "₹24,00,000",
-              unlocked: false
-            },
-            {
-              id: "verified_c2",
-              fullName: "Pooja Hegde",
-              targetRole: "Lead Product Designer & UI Architect",
-              email: "pooja.design@domain.in",
-              phone: "+91 98123 45678",
-              location: "Mumbai / Remote",
-              totalExperience: "4.8 Years",
-              skills: ["Figma", "Design Systems", "Tailwind CSS", "User Research", "Wireframing"],
-              education: "B.Des Industrial Design",
-              aiScore: 93,
-              noticePeriod: "15 Days",
-              expectedSalary: "₹19,00,000",
-              unlocked: false
-            },
-            {
-              id: "verified_c3",
-              fullName: "Vikram Singhania",
-              targetRole: "Staff Backend Engineer (Go & Distributed Systems)",
-              email: "vikram.s@domain.in",
-              phone: "+91 99887 76655",
-              location: "Hyderabad, Telangana",
-              totalExperience: "6.2 Years",
-              skills: ["Golang", "Kubernetes", "PostgreSQL", "Docker", "Kafka", "Redis"],
-              education: "M.Tech Software Engineering (IIT)",
-              aiScore: 97,
-              noticePeriod: "30 Days",
-              expectedSalary: "₹28,00,000",
-              unlocked: false
-            },
-            {
-              id: "verified_c4",
-              fullName: "Neha Kulkarni",
-              targetRole: "AI / ML Solutions Engineer",
-              email: "neha.ml@domain.in",
-              phone: "+91 97654 32109",
-              location: "Pune, Maharashtra",
-              totalExperience: "3.5 Years",
-              skills: ["Python", "PyTorch", "Gemini API", "Vector Databases", "FastAPI"],
-              education: "B.E Information Technology",
-              aiScore: 95,
-              noticePeriod: "15 Days",
-              expectedSalary: "₹21,00,000",
-              unlocked: false
-            }
-          );
-        }
 
         setCandidates(pool);
       } catch (e) {
