@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import { getFirestoreDb } from "./firestoreHelper.js";
+import { baseSalary, educationRequirements, experienceRequirements, postalAddress } from "./jobSchemaFields.js";
 
 const SITE_URL = "https://aijobs1.in";
 const SOCIAL_IMAGE = `${SITE_URL}/images/aijobs-ai-logo.png`;
@@ -148,27 +149,22 @@ export async function handleHiringPublicRoute(req: Request, res: Response): Prom
     if (skills.length) schema.skills = skills.join(", ");
     if (responsibilities.length) schema.responsibilities = responsibilities.join("\n");
     if (qualifications.length) schema.qualifications = qualifications.join("\n");
-    // Google accepts requirement text or the corresponding Schema.org objects.
-    // Emit plain text consistently; never stringify arbitrary objects into "[object Object]".
-    if (experienceRequirement) schema.experienceRequirements = experienceRequirement;
-    if (educationRequirement) schema.educationRequirements = educationRequirement;
+    const experience = experienceRequirements(job);
+    const education = educationRequirements(job);
+    if (experience) schema.experienceRequirements = experience;
+    if (education) schema.educationRequirements = education;
     if (remote) {
       schema.jobLocationType = "TELECOMMUTE";
       schema.applicantLocationRequirements = { "@type": "Country", name: job.country || "India" };
     } else {
-      const city = requirementText(job.city || job.location);
-      const address: any = { "@type": "PostalAddress", addressCountry: job.countryCode || job.country || "IN" };
-      if (city) address.addressLocality = city;
-      if (job.streetAddress) address.streetAddress = requirementText(job.streetAddress);
-      if (job.state) address.addressRegion = requirementText(job.state);
-      if (job.postalCode) address.postalCode = requirementText(job.postalCode);
-      if (city) schema.jobLocation = { "@type": "Place", address };
+      const address = postalAddress(job);
+      if (address) schema.jobLocation = { "@type": "Place", address };
     }
+    const salary = baseSalary(job);
+    if (salary) schema.baseSalary = salary;
+    // Used by the visible page below.
     const minSalary = Number(job.minimumSalary);
     const maxSalary = Number(job.maximumSalary);
-    if ((Number.isFinite(minSalary) && minSalary > 0) || (Number.isFinite(maxSalary) && maxSalary > 0)) {
-      schema.baseSalary = { "@type": "MonetaryAmount", currency: job.salaryCurrency || "INR", value: { "@type": "QuantitativeValue", minValue: minSalary > 0 ? minSalary : undefined, maxValue: maxSalary > 0 ? maxSalary : undefined, unitText: googleSalaryUnit(job.salaryPeriod) } };
-    }
 
     const consultancyName = String(job.consultancyName || job.consultancy || "").trim();
     const jdDownload = isHttpUrl(job.jdFileUrl) ? String(job.jdFileUrl) : "";
