@@ -77,7 +77,7 @@ export default function RoleScrollDeck({ onOpenAuth, onGetStarted }: Props) {
       if (!flow || reduceMotion.matches) return;
       const progress = clamp(-section.getBoundingClientRect().top / travel());
       const position = progress * (cards.length - 1);
-      const step = Math.min(350, cards[0].offsetWidth * 0.9);
+      const step = Math.min(350, cards[0].offsetWidth * 0.98);
 
       cards.forEach((card, index) => {
         const distance = index - position;
