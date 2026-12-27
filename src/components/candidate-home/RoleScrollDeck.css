@@ -1,0 +1,35 @@
+.aijobs-role-scroll{position:relative;z-index:1;padding:76px 24px 84px;background:radial-gradient(ellipse at 50% 42%,rgba(22,72,145,.24),transparent 58%),linear-gradient(180deg,#07152f 0%,#050d20 100%);color:#fff}
+.aijobs-role-stage{width:min(1240px,100%);margin:0 auto}
+.aijobs-role-heading{text-align:center;max-width:760px;margin:0 auto 34px}
+.aijobs-role-kicker{display:inline-flex;align-items:center;gap:8px;color:#7dd3fc;font-size:11px;font-weight:900;letter-spacing:.2em}
+.aijobs-role-heading h2{margin:13px 0 10px;font-size:clamp(28px,4vw,48px);font-weight:900;letter-spacing:-.045em;line-height:1.08}
+.aijobs-role-heading p{margin:0;color:#a8b8d5;font-size:14px}
+.aijobs-role-deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.aijobs-role-card{position:relative;display:flex;min-width:0;min-height:510px;flex-direction:column;overflow:hidden;padding:22px;text-align:left;color:#fff;border:1px solid rgba(148,190,255,.2);border-radius:26px;background:linear-gradient(155deg,rgba(18,42,82,.96),rgba(7,17,40,.98));box-shadow:0 24px 60px rgba(0,0,0,.26);cursor:pointer;isolation:isolate;transform-style:preserve-3d;transition:border-color .25s ease,box-shadow .25s ease}
+.aijobs-role-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 36%,var(--role-glow),transparent 56%);opacity:.8}
+.aijobs-role-card:hover,.aijobs-role-card:focus-visible{border-color:rgba(125,211,252,.72);box-shadow:0 28px 75px rgba(2,132,199,.2),0 0 0 1px rgba(125,211,252,.12)}
+.aijobs-role-card:focus-visible{outline:3px solid #7dd3fc;outline-offset:4px}
+.aijobs-role-card--candidate{--role-glow:rgba(37,99,235,.34);--role-accent:#7dd3fc}
+.aijobs-role-card--recruiter{--role-glow:rgba(8,145,178,.32);--role-accent:#67e8f9}
+.aijobs-role-card--consultancy{--role-glow:rgba(124,58,237,.32);--role-accent:#c4b5fd}
+.aijobs-role-card--employer{--role-glow:rgba(5,150,105,.28);--role-accent:#6ee7b7}
+.aijobs-role-card-top{display:flex;align-items:center;justify-content:space-between}
+.aijobs-role-number{color:#8da4c9;font-size:10px;font-weight:900;letter-spacing:.16em}
+.aijobs-role-icon{display:grid;width:46px;height:46px;place-items:center;border:1px solid rgba(255,255,255,.15);border-radius:15px;background:rgba(255,255,255,.07);color:var(--role-accent)}
+.aijobs-role-art{position:relative;display:grid;flex:1;min-height:190px;place-items:center;perspective:700px}
+.aijobs-role-orbit{position:absolute;width:156px;height:156px;border:1px solid color-mix(in srgb,var(--role-accent) 48%,transparent);border-radius:50%;transform:rotateX(66deg) rotateZ(-24deg)}
+.aijobs-role-orbit--two{width:126px;height:126px;transform:rotateX(66deg) rotateZ(52deg);opacity:.55}
+.aijobs-role-art-core{display:grid;width:112px;height:112px;place-items:center;border:1px solid color-mix(in srgb,var(--role-accent) 60%,transparent);border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.035));color:var(--role-accent);box-shadow:0 20px 60px var(--role-glow),inset 0 1px rgba(255,255,255,.2);transform:rotateY(-12deg) rotateX(8deg) translateZ(28px)}
+.aijobs-role-art-spark{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--role-accent);box-shadow:0 0 20px var(--role-accent)}
+.aijobs-role-art-spark--one{top:26%;right:22%}.aijobs-role-art-spark--two{bottom:22%;left:23%;width:6px;height:6px;opacity:.65}
+.aijobs-role-copy{display:flex;flex-direction:column;align-items:flex-start}
+.aijobs-role-eyebrow{color:var(--role-accent);font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.aijobs-role-title{display:block;margin-top:9px;font-size:clamp(20px,1.8vw,25px);font-weight:900;letter-spacing:-.035em;line-height:1.12}
+.aijobs-role-description{display:block;min-height:66px;margin-top:10px;color:#aebdd6;font-size:12px;line-height:1.6}
+.aijobs-role-action{display:flex;align-items:center;gap:8px;margin-top:17px;color:#fff;font-size:12px;font-weight:900}
+.aijobs-role-action svg{color:var(--role-accent);transition:transform .2s ease}.aijobs-role-card:hover .aijobs-role-action svg{transform:translate(3px,-3px)}
+.aijobs-role-meter,.aijobs-role-scroll-hint{display:none}
+@media(min-width:761px) and (min-height:521px){.aijobs-role-scroll.is-flow{height:320svh;padding:0}.aijobs-role-scroll.is-flow .aijobs-role-stage{position:sticky;top:0;display:flex;height:100svh;flex-direction:column;justify-content:center;overflow:hidden;padding:28px 24px 14px}.aijobs-role-scroll.is-flow .aijobs-role-heading{flex:none;margin-bottom:8px}.aijobs-role-scroll.is-flow .aijobs-role-heading h2{font-size:clamp(28px,3.2vw,42px)}.aijobs-role-scroll.is-flow .aijobs-role-deck{position:relative;display:block;flex:1;min-height:0;width:100%;perspective:1200px;transform-style:preserve-3d;container-type:size}.aijobs-role-scroll.is-flow .aijobs-role-card{position:absolute;left:50%;top:50%;width:min(350px,72cqw,68cqh);min-height:0;height:min(470px,76cqh);padding:22px;will-change:transform,opacity;backface-visibility:hidden}.aijobs-role-scroll.is-flow .aijobs-role-art{min-height:150px}.aijobs-role-scroll.is-flow .aijobs-role-description{min-height:58px}.aijobs-role-scroll.is-flow .aijobs-role-meter{display:block;flex:none;width:min(220px,55%);height:4px;margin:8px auto 0;overflow:hidden;border-radius:10px;background:rgba(186,230,253,.18)}.aijobs-role-scroll.is-flow .aijobs-role-meter-fill{display:block;width:100%;height:100%;border-radius:inherit;background:#7dd3fc;transform:scaleX(0);transform-origin:left}.aijobs-role-scroll.is-flow .aijobs-role-scroll-hint{display:block;flex:none;margin:8px 0 0;text-align:center;color:#7890b7;font-size:9px;font-weight:900;letter-spacing:.18em}.aijobs-role-scroll.is-flow .aijobs-role-scroll-hint span{padding-left:6px;color:#7dd3fc}}
+@media(max-width:1050px){.aijobs-role-deck{grid-template-columns:repeat(2,minmax(0,1fr))}.aijobs-role-card{min-height:440px}}
+@media(max-width:760px){.aijobs-role-scroll{padding:58px 18px 64px}.aijobs-role-heading{margin-bottom:26px}.aijobs-role-deck{grid-template-columns:1fr;max-width:460px;margin:0 auto}.aijobs-role-card{min-height:390px;padding:20px}.aijobs-role-art{min-height:145px}.aijobs-role-description{min-height:0}}
+@media(prefers-reduced-motion:reduce){.aijobs-role-card,.aijobs-role-action svg{transition:none!important}}
