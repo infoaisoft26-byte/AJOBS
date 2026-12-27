@@ -7,7 +7,7 @@ interface Props {
   setActiveView: (view: string) => void;
   onOpenCompanyPage?: (pageType: string) => void;
   onSelectJob?: (jobId: string) => void;
-  onOpenAuth?: (mode: "signin" | "signup", role?: "candidate" | "consultancy" | "employer") => void;
+  onOpenAuth?: (mode: "signin" | "signup", role?: "candidate" | "recruiter" | "consultancy" | "employer") => void;
   user?: UserProfile | null;
 }
 
