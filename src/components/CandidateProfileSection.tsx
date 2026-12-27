@@ -1131,7 +1131,7 @@ export default function CandidateProfileSection({
   // 4. SKILLS SUB-SECTION
   // ==========================================
   const SkillsView = () => {
-    const defaultSks = profile?.skills || { technical: ["React", "TypeScript", "Node.js"], soft: ["Team Collaboration", "Agile Execution"], languages: ["English"], level: "Mid" };
+    const defaultSks = profile?.skills || { technical: [], soft: [], languages: [], level: "Mid" };
     const [tech, setTech] = useState<string[]>(Array.isArray(defaultSks) ? defaultSks : (defaultSks.technical || []));
     const [soft, setSoft] = useState<string[]>(Array.isArray(defaultSks) ? [] : (defaultSks.soft || []));
     const [langs, setLangs] = useState<string[]>(Array.isArray(defaultSks) ? [] : (defaultSks.languages || []));
