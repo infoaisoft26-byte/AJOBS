@@ -22,7 +22,7 @@ export default function CandidateReportSection({ userId, profile, triggerNotific
   const [jobDescriptionInput, setJobDescriptionInput] = useState(
     "We are seeking a senior software engineer skilled in React, TypeScript, and Node.js. Experience with high-traffic distributed microservices and NoSQL data engines is highly preferred. Passion for clean architecture and system metrics is required."
   );
-  const [jobSkillsText, setJobSkillsText] = useState("React, TypeScript, Node.js, NoSQL, System Design");
+  const [jobSkillsText, setJobSkillsText] = useState("");
   const [matchResult, setMatchResult] = useState<any | null>(null);
   const [matchingLoading, setMatchingLoading] = useState(false);
 
@@ -120,7 +120,7 @@ export default function CandidateReportSection({ userId, profile, triggerNotific
           jobDescription: jobDescriptionInput,
           jobSkills: skillsArr,
           resumeText: profile?.resumeText || "Candidate resume context",
-          resumeSkills: profile?.skills || ["React", "TypeScript", "Node.js"],
+          resumeSkills: profile?.skills || [],
           interviewScore: selectedReport.overallScore,
           experience: profile?.experience || "3 years of system development",
           location: profile?.preferredLocation || "Remote",

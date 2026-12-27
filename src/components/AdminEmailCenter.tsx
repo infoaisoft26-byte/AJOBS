@@ -37,10 +37,10 @@ export default function AdminEmailCenter() {
 
   // Campaign state
   const [campaignJobId, setCampaignJobId] = useState("");
-  const [campaignJobTitle, setCampaignJobTitle] = useState("Senior Full Stack AI Developer");
-  const [campaignCompany, setCampaignCompany] = useState("AIJobs Partner Enterprise");
-  const [campaignLocation, setCampaignLocation] = useState("Bangalore / Remote");
-  const [campaignSalary, setCampaignSalary] = useState("₹20,00,000 - ₹28,00,000 CTC");
+  const [campaignJobTitle, setCampaignJobTitle] = useState("");
+  const [campaignCompany, setCampaignCompany] = useState("");
+  const [campaignLocation, setCampaignLocation] = useState("");
+  const [campaignSalary, setCampaignSalary] = useState("");
   const [runningCampaign, setRunningCampaign] = useState(false);
   const [campaignStats, setCampaignStats] = useState<any>(null);
 
