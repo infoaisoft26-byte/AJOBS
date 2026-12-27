@@ -1,4 +1,5 @@
 import express from "express";
+import { baseSalary, educationRequirements, experienceRequirements, postalAddress } from "./server/jobSchemaFields.js";
 import path from "path";
 import fs from "fs";
 import dotenv from "dotenv";
@@ -5664,29 +5665,10 @@ app.get(["/jobs/:jobSlug", "/jobs/id/:jobId"], async (req, res) => {
         ...(jobData.companyWebsite ? { "sameAs": jobData.companyWebsite } : {}),
         ...(jobData.companyLogo ? { "logo": jobData.companyLogo } : {})
       },
-      "jobLocation": {
-        "@type": "Place",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": jobData.streetAddress || undefined,
-          "addressLocality": jobData.city || location.split(",")[0] || "Mumbai",
-          "addressRegion": jobData.state || "Maharashtra",
-          "postalCode": jobData.postalCode || undefined,
-          "addressCountry": jobData.country || "IN"
-        }
-      },
-      ...(jobData.minimumSalary != null || jobData.maximumSalary != null ? {
-        "baseSalary": {
-          "@type": "MonetaryAmount",
-          "currency": jobData.salaryCurrency || "INR",
-          "value": {
-            "@type": "QuantitativeValue",
-            ...(jobData.minimumSalary != null ? { "minValue": Number(jobData.minimumSalary) } : {}),
-            ...(jobData.maximumSalary != null ? { "maxValue": Number(jobData.maximumSalary) } : {}),
-            "unitText": jobData.salaryUnitText || "YEAR"
-          }
-        }
-      } : {}),
+      ...(postalAddress(jobData) ? { "jobLocation": { "@type": "Place", "address": postalAddress(jobData) } } : {}),
+      ...(baseSalary(jobData) ? { "baseSalary": baseSalary(jobData) } : {}),
+      ...(experienceRequirements(jobData) ? { "experienceRequirements": experienceRequirements(jobData) } : {}),
+      ...(educationRequirements(jobData) ? { "educationRequirements": educationRequirements(jobData) } : {}),
       "directApply": true
     };
 
