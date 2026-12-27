@@ -188,7 +188,7 @@ export default function EmployerMyJobs({
 
               {/* Skills */}
               <div className="flex flex-wrap gap-1">
-                {(job.skillsRequired || ["React", "TypeScript"]).map((sk) => (
+                {(job.skillsRequired || []).map((sk) => (
                   <span key={sk} className="px-2 py-0.5 rounded-md bg-[#0e0a14] text-slate-300 text-[10px] font-mono border border-purple-500/20">
                     {sk}
                   </span>

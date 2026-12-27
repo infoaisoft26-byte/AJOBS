@@ -23,6 +23,7 @@ import {
   Plus,
   UserCheck
 } from "lucide-react";
+import CandidateApplications from "./CandidateApplications";
 import { RecruitmentCandidate } from "../../../types/recruitment";
 import { addCandidateAdminNote, updateCandidate } from "../../../services/recruitmentService";
 
@@ -49,7 +50,7 @@ export default function CandidateProfileModal({
   const [isSubmittingNote, setIsSubmittingNote] = useState(false);
   const [notesList, setNotesList] = useState(candidate.notesHistory || []);
   const [accountStatus, setAccountStatus] = useState(candidate.accountStatus || "active");
-  const [verificationStatus, setVerificationStatus] = useState(candidate.verificationStatus || "verified");
+  const [verificationStatus, setVerificationStatus] = useState(candidate.verificationStatus || "pending");
   const [isSavingStatus, setIsSavingStatus] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
 
@@ -57,7 +58,7 @@ export default function CandidateProfileModal({
     if (candidate) {
       setNotesList(candidate.notesHistory || []);
       setAccountStatus(candidate.accountStatus || "active");
-      setVerificationStatus(candidate.verificationStatus || "verified");
+      setVerificationStatus(candidate.verificationStatus || "pending");
       setNewNote("");
       setStatusMessage("");
     }
@@ -138,7 +139,7 @@ export default function CandidateProfileModal({
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                {candidate.targetRole || "Software Professional"} • Registered on {candidate.createdAt ? new Date(candidate.createdAt).toLocaleDateString("en-IN") : "Recent"}
+                {candidate.targetRole || "Role not provided"} • Registered on {candidate.createdAt ? new Date(candidate.createdAt).toLocaleDateString("en-IN") : "Recent"}
               </p>
             </div>
           </div>
@@ -191,7 +192,7 @@ export default function CandidateProfileModal({
             </div>
             <div>
               <span className="text-[10px] font-mono uppercase text-slate-500">Location</span>
-              <p className="font-semibold text-slate-200 mt-0.5">{candidate.location || candidate.city || "India"}</p>
+              <p className="font-semibold text-slate-200 mt-0.5">{candidate.location || candidate.city || "Not provided"}</p>
             </div>
           </div>
 
@@ -203,11 +204,11 @@ export default function CandidateProfileModal({
             </div>
             <div className="p-3.5 bg-slate-950/40 rounded-xl border border-slate-800">
               <span className="text-[10px] text-slate-500 font-mono uppercase">Current CTC</span>
-              <p className="font-bold text-white text-sm mt-0.5">{candidate.currentCtc || "Confidential"}</p>
+              <p className="font-bold text-white text-sm mt-0.5">{candidate.currentCtc || "Not provided"}</p>
             </div>
             <div className="p-3.5 bg-slate-950/40 rounded-xl border border-slate-800">
               <span className="text-[10px] text-slate-500 font-mono uppercase">Expected CTC</span>
-              <p className="font-bold text-emerald-400 text-sm mt-0.5">{candidate.expectedCtc || "Market Standard"}</p>
+              <p className="font-bold text-emerald-400 text-sm mt-0.5">{candidate.expectedCtc || "Not provided"}</p>
             </div>
           </div>
 
@@ -249,6 +250,8 @@ export default function CandidateProfileModal({
               <span className="text-slate-500 italic">Unavailable</span>
             )}
           </div>
+
+          <CandidateApplications uid={candidate.uid || candidate.id} email={candidate.email} />
 
           {/* Status Controls */}
           <div className="p-4 bg-slate-950/40 rounded-xl border border-slate-800 space-y-3">

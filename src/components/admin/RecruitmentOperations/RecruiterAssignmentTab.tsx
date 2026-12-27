@@ -48,6 +48,9 @@ export default function RecruiterAssignmentTab({
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [selectedRecruiterId, setSelectedRecruiterId] = useState("ALL");
+  const [rosterType, setRosterType] = useState<"recruiter" | "consultancy">("recruiter");
+  // Employers sit with recruiters; consultancies are listed on their own.
+  const roster = safeRecruiters.filter((r) => (r.partnerType === "consultancy") === (rosterType === "consultancy"));
 
   // Filter assignments
   const filteredAssignments = useMemo(() => {
@@ -108,7 +111,7 @@ export default function RecruiterAssignmentTab({
             }`}
           >
             <Users className="w-4 h-4" />
-            <span>Active Recruiter Roster ({recruiters.length})</span>
+            <span>{rosterType === "consultancy" ? "Consultancy" : "Recruiter"} Roster ({roster.length})</span>
           </button>
 
           <button
@@ -127,8 +130,17 @@ export default function RecruiterAssignmentTab({
 
       {/* VIEW 1: ACTIVE RECRUITER ROSTER */}
       {activeSubTab === "ACTIVE_ROSTER" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {recruiters.map((rec) => {
+        <div className="space-y-4">
+          <div className="flex gap-2 text-xs">
+            {(["recruiter", "consultancy"] as const).map((type) => (
+              <button key={type} type="button" onClick={() => setRosterType(type)} aria-pressed={rosterType === type}
+                className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer ${rosterType === type ? "bg-blue-600 text-white" : "bg-slate-900 text-slate-400"}`}>
+                {type === "recruiter" ? "Recruiters" : "Consultancies"}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {roster.map((rec) => {
             const recruiterAssignments = assignments.filter((a) => a.recruiterId === rec.id);
             const activeCount = recruiterAssignments.filter((a) => a.status === "Assigned" || a.status === "Contacted" || a.status === "Screening").length;
             const placedCount = recruiterAssignments.filter((a) => a.status === "Joined" || a.status === "Offered").length;
@@ -187,7 +199,7 @@ export default function RecruiterAssignmentTab({
             );
           })}
 
-          {recruiters.length === 0 && (
+          {roster.length === 0 && (
             <div className="col-span-3 p-12 text-center bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
               <Users className="w-10 h-10 text-slate-600 mx-auto" />
               <h3 className="text-sm font-semibold text-slate-300">No Recruiters Configured</h3>
@@ -196,6 +208,7 @@ export default function RecruiterAssignmentTab({
               </p>
             </div>
           )}
+        </div>
         </div>
       )}
 

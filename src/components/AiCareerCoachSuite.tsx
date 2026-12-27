@@ -26,7 +26,7 @@ export default function AiCareerCoachSuite({ candidateProfile }: AiCareerCoachSu
           moduleType,
           targetRole,
           currentSalaryUSD,
-          skills: candidateProfile?.skills || ["React", "TypeScript", "Node.js", "Tailwind CSS"],
+          skills: candidateProfile?.skills || [],
           experience: candidateProfile?.experience || "4 years full-stack development",
         }),
       });

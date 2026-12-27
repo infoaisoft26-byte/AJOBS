@@ -238,7 +238,7 @@ export default function RecruitmentDashboardTab({
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-400 truncate">
-                      {cand.targetRole || "Software Engineer"} • {cand.location || "India"}
+                      {cand.targetRole || "Role not provided"} • {cand.location || "Location not provided"}
                     </p>
                   </div>
                 </div>

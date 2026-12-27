@@ -41,17 +41,17 @@ export default function CreateJobModal({
   const isEditing = Boolean(jobToEdit);
 
   const [title, setTitle] = useState(jobToEdit?.title || "");
-  const [companyName, setCompanyName] = useState(jobToEdit?.companyName || "AIJobs Partner");
-  const [industry, setIndustry] = useState(jobToEdit?.industry || "Information Technology");
-  const [department, setDepartment] = useState(jobToEdit?.department || "Software Engineering");
+  const [companyName, setCompanyName] = useState(jobToEdit?.companyName || "");
+  const [industry, setIndustry] = useState(jobToEdit?.industry || "");
+  const [department, setDepartment] = useState(jobToEdit?.department || "");
   const [employmentType, setEmploymentType] = useState(jobToEdit?.employmentType || "Full-time");
   const [workMode, setWorkMode] = useState(jobToEdit?.workMode || "Hybrid");
-  const [location, setLocation] = useState(jobToEdit?.location || "Bengaluru, Karnataka");
-  const [minimumExperience, setMinimumExperience] = useState<number>(jobToEdit?.minimumExperience ?? 2);
-  const [maximumExperience, setMaximumExperience] = useState<number>(jobToEdit?.maximumExperience ?? 5);
+  const [location, setLocation] = useState(jobToEdit?.location || "");
+  const [minimumExperience, setMinimumExperience] = useState<number>(jobToEdit?.minimumExperience ?? 0);
+  const [maximumExperience, setMaximumExperience] = useState<number>(jobToEdit?.maximumExperience ?? 0);
   const [highestQualification, setHighestQualification] = useState(jobToEdit?.highestQualification || "Bachelor's Degree");
-  const [minimumSalary, setMinimumSalary] = useState<number>(jobToEdit?.minimumSalary ?? 800000);
-  const [maximumSalary, setMaximumSalary] = useState<number>(jobToEdit?.maximumSalary ?? 1600000);
+  const [minimumSalary, setMinimumSalary] = useState<number>(jobToEdit?.minimumSalary ?? 0);
+  const [maximumSalary, setMaximumSalary] = useState<number>(jobToEdit?.maximumSalary ?? 0);
   const [salaryCurrency, setSalaryCurrency] = useState(jobToEdit?.salaryCurrency || "INR");
   const [salaryPeriod, setSalaryPeriod] = useState(jobToEdit?.salaryPeriod || "Yearly");
   const [openings, setOpenings] = useState<number>(jobToEdit?.openings ?? 1);
@@ -101,7 +101,7 @@ export default function CreateJobModal({
           employmentType,
           workMode,
           location: location.trim(),
-          city: location.split(",")[0]?.trim() || "Bengaluru",
+          city: location.split(",")[0]?.trim() || "",
           minimumExperience: Number(minimumExperience),
           maximumExperience: Number(maximumExperience),
           highestQualification,
@@ -109,7 +109,7 @@ export default function CreateJobModal({
           maximumSalary: Number(maximumSalary),
           salaryCurrency,
           salaryPeriod,
-          salaryDisplay: minimumSalary && maximumSalary ? `₹${(minimumSalary / 100000).toFixed(1)} - ₹${(maximumSalary / 100000).toFixed(1)} LPA` : "Industry Standard",
+          salaryDisplay: minimumSalary && maximumSalary ? `₹${(minimumSalary / 100000).toFixed(1)} - ₹${(maximumSalary / 100000).toFixed(1)} LPA` : "Not disclosed",
           openings: Number(openings),
           skillsRequired,
           description: description.trim(),
@@ -133,7 +133,7 @@ export default function CreateJobModal({
           employmentType,
           workMode,
           location: location.trim(),
-          city: location.split(",")[0]?.trim() || "Bengaluru",
+          city: location.split(",")[0]?.trim() || "",
           minimumExperience: Number(minimumExperience),
           maximumExperience: Number(maximumExperience),
           highestQualification,
@@ -141,7 +141,7 @@ export default function CreateJobModal({
           maximumSalary: Number(maximumSalary),
           salaryCurrency,
           salaryPeriod,
-          salaryDisplay: minimumSalary && maximumSalary ? `₹${(minimumSalary / 100000).toFixed(1)} - ₹${(maximumSalary / 100000).toFixed(1)} LPA` : "Industry Standard",
+          salaryDisplay: minimumSalary && maximumSalary ? `₹${(minimumSalary / 100000).toFixed(1)} - ₹${(maximumSalary / 100000).toFixed(1)} LPA` : "Not disclosed",
           openings: Number(openings),
           skillsRequired,
           description: description.trim(),
@@ -247,6 +247,7 @@ export default function CreateJobModal({
                 onChange={(e) => setIndustry(e.target.value)}
                 className="w-full px-2.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-slate-200 focus:outline-none focus:border-blue-500 cursor-pointer"
               >
+                <option value="">Select industry</option>
                 <option value="Information Technology">Information Technology</option>
                 <option value="Banking & Financial Services">Banking & FinTech</option>
                 <option value="Healthcare & Life Sciences">Healthcare</option>
@@ -345,9 +346,9 @@ export default function CreateJobModal({
               <input
                 type="number"
                 step="50000"
-                value={minimumSalary}
+                value={minimumSalary || ""}
                 onChange={(e) => setMinimumSalary(parseInt(e.target.value) || 0)}
-                placeholder="e.g. 800000"
+                placeholder="Annual amount"
                 className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-slate-200 focus:outline-none focus:border-blue-500"
               />
             </div>
@@ -357,9 +358,9 @@ export default function CreateJobModal({
               <input
                 type="number"
                 step="50000"
-                value={maximumSalary}
+                value={maximumSalary || ""}
                 onChange={(e) => setMaximumSalary(parseInt(e.target.value) || 0)}
-                placeholder="e.g. 1600000"
+                placeholder="Annual amount"
                 className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-slate-200 focus:outline-none focus:border-blue-500"
               />
             </div>
