@@ -68,7 +68,7 @@ export default function CrmCandidatesView({
           const rPhone = row.Phone || row["phone"] || row["Phone Number"] || row["PhoneNumber"] || "";
           const rSkills = row.Skills || row["skills"] || row["Skills Stack"] || row["SkillsStack"] || "";
           const rExp = row.Experience || row["experience"] || "Mid-Level (5+ Years)";
-          const rLoc = row.Location || row["location"] || "Bengaluru";
+          const rLoc = row.Location || row["location"] || "";
           const rSal = row.ExpectedSalary || row["expectedSalary"] || row["Expected Salary (LPA)"] || row["ExpectedSalaryLpa"] || "12";
           const rNotes = row.Notes || row["notes"] || "Bulk uploaded profile";
           const rTagsText = row.Tags || row["tags"] || "bulk_imported";
@@ -92,7 +92,7 @@ export default function CrmCandidatesView({
           const candId = "ccand_" + Math.random().toString(36).substr(2, 9);
           const skillsArr = typeof rSkills === "string" 
             ? rSkills.split(/[,,|]/).map(s => s.trim()).filter(s => s.length > 0)
-            : Array.isArray(rSkills) ? rSkills : ["React", "TypeScript"];
+            : Array.isArray(rSkills) ? rSkills : [];
           
           const tagsArr = typeof rTagsText === "string"
             ? rTagsText.split(/[,,|]/).map(t => t.trim()).filter(t => t.length > 0)

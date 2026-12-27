@@ -82,9 +82,9 @@ export default function AdminEmailCenter() {
   const [autoRecipientEmail, setAutoRecipientEmail] = useState("");
   const [autoName, setAutoName] = useState("");
   const [autoRole, setAutoRole] = useState("Candidate");
-  const [autoJobTitle, setAutoJobTitle] = useState("Senior Full Stack Engineer");
-  const [autoCompanyName, setAutoCompanyName] = useState("TechCorp Global");
-  const [autoExtraDetails, setAutoExtraDetails] = useState("Base Salary: ₹24,00,000 CTC + Joining Bonus");
+  const [autoJobTitle, setAutoJobTitle] = useState("");
+  const [autoCompanyName, setAutoCompanyName] = useState("");
+  const [autoExtraDetails, setAutoExtraDetails] = useState("");
   const [autoSending, setAutoSending] = useState(false);
   const [autoFeedback, setAutoFeedback] = useState<{ type: "success" | "error"; msg: string } | null>(null);
 
