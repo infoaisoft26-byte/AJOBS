@@ -1,4 +1,5 @@
 import { JobPosting } from "../types";
+import { baseSalary, educationRequirements, experienceRequirements, postalAddress } from "../../server/jobSchemaFields";
 import { getPublicJobUrl } from "../config/site";
 
 function toDate(value: any): Date | undefined {
@@ -81,56 +82,20 @@ export function generateJobPostingSchema(job: JobPosting): Record<string, any> {
       schema.applicantLocationRequirements = { "@type": "Country", name: applicantCountry };
     }
   } else {
-    const city = String(job.city || job.location || "").trim();
-    if (city) {
-      const address: Record<string, string> = {
-        "@type": "PostalAddress",
-        addressLocality: city,
-        addressCountry: String(job.country || "IN").trim()
-      };
-      if (job.streetAddress?.trim()) address.streetAddress = job.streetAddress.trim();
-      if (job.state?.trim()) address.addressRegion = job.state.trim();
-      if (job.postalCode?.trim()) address.postalCode = job.postalCode.trim();
-      schema.jobLocation = { "@type": "Place", address };
-    }
+    const address = postalAddress(job);
+    if (address) schema.jobLocation = { "@type": "Place", address };
   }
 
-  const minSalary = Number(job.minimumSalary);
-  const maxSalary = Number(job.maximumSalary);
-  if ((Number.isFinite(minSalary) && minSalary > 0) || (Number.isFinite(maxSalary) && maxSalary > 0)) {
-    const value: Record<string, number | string> = {};
-    if (Number.isFinite(minSalary) && minSalary > 0) value.minValue = minSalary;
-    if (Number.isFinite(maxSalary) && maxSalary > 0) value.maxValue = maxSalary;
-    const rawUnit = String(job.salaryPeriod || "YEAR").trim().toUpperCase().replace(/[\\s-]+/g, "_");
-    const unitAliases: Record<string, string> = { HOURLY: "HOUR", DAILY: "DAY", WEEKLY: "WEEK", MONTHLY: "MONTH", YEARLY: "YEAR", ANNUAL: "YEAR", ANNUALLY: "YEAR", PER_ANNUM: "YEAR" };
-    const normalizedUnit = unitAliases[rawUnit] || rawUnit;
-    value.unitText = ["HOUR", "DAY", "WEEK", "MONTH", "YEAR"].includes(normalizedUnit) ? normalizedUnit : "YEAR";
-    schema.baseSalary = {
-      "@type": "MonetaryAmount",
-      currency: String(job.salaryCurrency || "INR").toUpperCase(),
-      value: { "@type": "QuantitativeValue", ...value }
-    };
-  }
+  const salary = baseSalary(job);
+  if (salary) schema.baseSalary = salary;
 
   if (job.skillsRequired?.length) schema.skills = job.skillsRequired.filter(Boolean).join(", ");
   if (job.responsibilities) schema.responsibilities = job.responsibilities;
 
-  // Google JobPosting accepts plain-text requirements or Schema.org requirement objects.
-  // Plain text is robust for the free-form values collected by AIJOBS forms.
-  const educationRequirement = String(job.qualification || job.education || "").trim();
-  if (educationRequirement) schema.educationRequirements = educationRequirement;
-
-  const hasMinExperience = job.minimumExperience !== undefined && job.minimumExperience !== null && String(job.minimumExperience).trim() !== "";
-  const hasMaxExperience = job.maximumExperience !== undefined && job.maximumExperience !== null && String(job.maximumExperience).trim() !== "";
-  const minExperience = hasMinExperience ? Number(job.minimumExperience) : Number.NaN;
-  const maxExperience = hasMaxExperience ? Number(job.maximumExperience) : Number.NaN;
-  const experienceLabel = String(job.experience || "").trim();
-  const experienceText = [
-    Number.isFinite(minExperience) && minExperience >= 0 ? `${minExperience} years` : "",
-    Number.isFinite(maxExperience) && maxExperience >= 0 && maxExperience !== minExperience ? `up to ${maxExperience} years` : "",
-    experienceLabel
-  ].filter(Boolean).join(" ").trim();
-  if (experienceText) schema.experienceRequirements = experienceText;
+  const education = educationRequirements(job);
+  if (education) schema.educationRequirements = education;
+  const experience = experienceRequirements(job);
+  if (experience) schema.experienceRequirements = experience;
 
   return schema;
 }
