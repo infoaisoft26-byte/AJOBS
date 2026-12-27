@@ -3,6 +3,7 @@ import { UserProfile, JobPosting, JobApplication } from "../../types";
 import CandidateAnimatedBackground from "./CandidateAnimatedBackground";
 import CandidateHero from "./CandidateHero";
 import CandidateTrustStrip from "./CandidateTrustStrip";
+import RoleScrollDeck from "./RoleScrollDeck";
 import CandidateLiveJobs from "./CandidateLiveJobs";
 import CandidateHowItWorks from "./CandidateHowItWorks";
 import CandidateFinalCTA from "./CandidateFinalCTA";
@@ -16,7 +17,7 @@ interface Props {
   setActiveView: (view: string) => void;
   onOpenCompanyPage?: (pageType: string) => void;
   onSelectJob?: (jobId: string) => void;
-  onOpenAuth?: (mode: "signin" | "signup", role?: "candidate" | "consultancy" | "employer") => void;
+  onOpenAuth?: (mode: "signin" | "signup", role?: "candidate" | "recruiter" | "consultancy" | "employer") => void;
   user?: UserProfile | null;
 }
 
@@ -75,7 +76,10 @@ export default function CandidateHomeSection({
       {/* 2. TRUST STRIP */}
       <CandidateTrustStrip />
 
-      {/* 3. LIVE JOBS & RIGHT-SIDE REGISTRATION CTA */}
+      {/* 3. ROLE-WISE 3D SCROLL EXPERIENCE */}
+      <RoleScrollDeck onOpenAuth={onOpenAuth} onGetStarted={onGetStarted} />
+
+      {/* 4. LIVE JOBS & RIGHT-SIDE REGISTRATION CTA */}
       <CandidateLiveJobs
         setActiveView={setActiveView}
         onSelectJob={onSelectJob}
@@ -84,10 +88,10 @@ export default function CandidateHomeSection({
         user={user}
       />
 
-      {/* 4. HOW IT WORKS */}
+      {/* 5. HOW IT WORKS */}
       <CandidateHowItWorks />
 
-      {/* 5. FINAL BOTTOM CTA BANNER */}
+      {/* 6. FINAL BOTTOM CTA BANNER */}
       <CandidateFinalCTA onGetStarted={onGetStarted} />
 
       {/* Easy Apply Modal if logged in candidate triggers quick apply */}
