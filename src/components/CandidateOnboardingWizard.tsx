@@ -243,7 +243,7 @@ export default function CandidateOnboardingWizard({
 
   // Step 2: Personal Details & Auth
   const [dob, setDob] = useState("");
-  const [gender, setGender] = useState<"Male" | "Female" | "Other" | "Prefer not to say">("Male");
+  const [gender, setGender] = useState<"Male" | "Female" | "Other" | "Prefer not to say">("Prefer not to say");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -255,7 +255,7 @@ export default function CandidateOnboardingWizard({
   // Step 3: Location Details
   const [currentCity, setCurrentCity] = useState("");
   const [currentState, setCurrentState] = useState("");
-  const [preferredCities, setPreferredCities] = useState<string[]>(["Bengaluru"]);
+  const [preferredCities, setPreferredCities] = useState<string[]>([]);
   const [customCityInput, setCustomCityInput] = useState("");
 
   // Step 4: Education Details
@@ -263,11 +263,11 @@ export default function CandidateOnboardingWizard({
   const [instituteName, setInstituteName] = useState("");
   const [degree, setDegree] = useState("");
   const [specialization, setSpecialization] = useState("");
-  const [completionYear, setCompletionYear] = useState("2024");
-  const [completionMonth, setCompletionMonth] = useState("May");
-  const [schoolBoard, setSchoolBoard] = useState("CBSE");
+  const [completionYear, setCompletionYear] = useState("");
+  const [completionMonth, setCompletionMonth] = useState("");
+  const [schoolBoard, setSchoolBoard] = useState("");
   const [schoolName, setSchoolName] = useState("");
-  const [passingYear, setPassingYear] = useState("2020");
+  const [passingYear, setPassingYear] = useState("");
   const [medium, setMedium] = useState<"English" | "Hindi" | "Regional Language">("English");
 
   // Step 5: Experience Details
@@ -277,19 +277,19 @@ export default function CandidateOnboardingWizard({
   const [totalExperienceYears, setTotalExperienceYears] = useState("1-3 Years");
   const [currentSalary, setCurrentSalary] = useState("");
   const [noticePeriod, setNoticePeriod] = useState("Immediate");
-  const [industry, setIndustry] = useState("IT & Software");
-  const [department, setDepartment] = useState("Software Engineering");
+  const [industry, setIndustry] = useState("");
+  const [department, setDepartment] = useState("");
 
   // Step 6: Skills
-  const [skills, setSkills] = useState<string[]>(["JavaScript", "React"]);
+  const [skills, setSkills] = useState<string[]>([]);
   const [skillInput, setSkillInput] = useState("");
 
   // Step 7: Language
   const [englishProficiency, setEnglishProficiency] = useState<"No English" | "Basic" | "Intermediate" | "Advanced">("Intermediate");
-  const [otherLanguages, setOtherLanguages] = useState<string[]>(["Hindi"]);
+  const [otherLanguages, setOtherLanguages] = useState<string[]>([]);
 
   // Step 8: Preferred Job Role
-  const [preferredRoles, setPreferredRoles] = useState<string[]>(["Software Engineer"]);
+  const [preferredRoles, setPreferredRoles] = useState<string[]>([]);
   const [roleInput, setRoleInput] = useState("");
   const [preferredWorkMode, setPreferredWorkMode] = useState<"any" | "in_office" | "hybrid" | "remote">("any");
   const [preferredJobType, setPreferredJobType] = useState<"full_time" | "part_time" | "internship" | "contract">("full_time");
@@ -612,7 +612,7 @@ export default function CandidateOnboardingWizard({
       whatsappConsent,
       emailConsent,
       // Location
-      location: [currentCity, currentState].filter(Boolean).join(", ") || "India",
+      location: [currentCity, currentState].filter(Boolean).join(", "),
       currentCity,
       currentState,
       preferredCities,
@@ -635,7 +635,7 @@ export default function CandidateOnboardingWizard({
       // Experience
       experienceType: workStatus,
       workStatus,
-      targetRole: preferredRoles[0] || currentJobTitle || "Software Engineer",
+      targetRole: preferredRoles[0] || currentJobTitle || "",
       currentJobTitle,
       currentCompany,
       experience: totalExperienceYears,
@@ -652,7 +652,7 @@ export default function CandidateOnboardingWizard({
       preferredRoles,
       preferredWorkMode,
       preferredJobType,
-      preferredLocation: preferredCities.join(", ") || "Remote / India",
+      preferredLocation: preferredCities.join(", "),
       // Resume
       resumeUrl: resumeUrl || null,
       resumeFileName: resumeFileName || null,
@@ -1783,6 +1783,7 @@ export default function CandidateOnboardingWizard({
                         onChange={(e) => setCompletionYear(e.target.value)}
                         className="w-full bg-slate-50 border border-slate-300 rounded-xl py-2.5 px-3.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white cursor-pointer"
                       >
+                        <option value="">Select</option>
                         {Array.from({ length: 30 }, (_, i) => 2026 - i).map((yr) => (
                           <option key={yr} value={yr}>{yr}</option>
                         ))}
@@ -1796,6 +1797,7 @@ export default function CandidateOnboardingWizard({
                         onChange={(e) => setCompletionMonth(e.target.value)}
                         className="w-full bg-slate-50 border border-slate-300 rounded-xl py-2.5 px-3.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white cursor-pointer"
                       >
+                        <option value="">Select</option>
                         {["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((m) => (
                           <option key={m} value={m}>{m}</option>
                         ))}
@@ -1811,6 +1813,7 @@ export default function CandidateOnboardingWizard({
                         onChange={(e) => setSchoolBoard(e.target.value)}
                         className="w-full bg-slate-50 border border-slate-300 rounded-xl py-2.5 px-3.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white cursor-pointer"
                       >
+                        <option value="">Select</option>
                         <option value="CBSE">CBSE</option>
                         <option value="ICSE">ICSE</option>
                         <option value="State Board">State Board</option>
@@ -1826,6 +1829,7 @@ export default function CandidateOnboardingWizard({
                         onChange={(e) => setPassingYear(e.target.value)}
                         className="w-full bg-slate-50 border border-slate-300 rounded-xl py-2.5 px-3.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white cursor-pointer"
                       >
+                        <option value="">Select</option>
                         {Array.from({ length: 30 }, (_, i) => 2026 - i).map((yr) => (
                           <option key={yr} value={yr}>{yr}</option>
                         ))}
@@ -2006,6 +2010,7 @@ export default function CandidateOnboardingWizard({
                         onChange={(e) => setIndustry(e.target.value)}
                         className="w-full bg-slate-50 border border-slate-300 rounded-xl py-2.5 px-3.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white cursor-pointer"
                       >
+                        <option value="">Select</option>
                         <option value="IT & Software">IT & Software</option>
                         <option value="Banking & Financial Services">Banking & Financial Services</option>
                         <option value="E-Commerce & Retail">E-Commerce & Retail</option>

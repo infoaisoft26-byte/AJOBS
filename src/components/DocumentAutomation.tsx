@@ -6,12 +6,12 @@ import { parseJsonResponse } from "../utils/apiHelper";
 export default function DocumentAutomation() {
   const { formatCurrency } = useGlobalMarketplace();
   const [docType, setDocType] = useState<"offer" | "appointment" | "internship" | "experience" | "checklist">("offer");
-  const [candidateName, setCandidateName] = useState("Alexander Wright");
-  const [roleTitle, setRoleTitle] = useState("Senior Full-Stack Engineer");
-  const [companyName, setCompanyName] = useState("Acme Enterprise AI Systems");
+  const [candidateName, setCandidateName] = useState("");
+  const [roleTitle, setRoleTitle] = useState("");
+  const [companyName, setCompanyName] = useState("");
   const [ctcAmountUSD, setCtcAmountUSD] = useState(120000);
-  const [joiningDate, setJoiningDate] = useState("2026-08-15");
-  const [location, setLocation] = useState("San Francisco, CA (Hybrid)");
+  const [joiningDate, setJoiningDate] = useState("");
+  const [location, setLocation] = useState("");
   const [generatedDocumentText, setGeneratedDocumentText] = useState<string>("");
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
 

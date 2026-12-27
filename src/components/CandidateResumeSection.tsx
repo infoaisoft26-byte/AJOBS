@@ -668,7 +668,7 @@ export default function CandidateResumeSection({
                 <div>
                   <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider block font-mono">Extracted Technical Skills</label>
                   <div className="flex flex-wrap gap-1.5 mt-1.5">
-                    {(parsedData.skills || profile?.skills || ["TypeScript", "React"]).map((skill: string, idx: number) => (
+                    {(parsedData.skills || profile?.skills || []).map((skill: string, idx: number) => (
                       <span key={idx} className="px-2.5 py-1 bg-slate-900/90 text-cyan-300 border border-blue-500/30 text-xs font-medium rounded-lg">
                         {skill}
                       </span>

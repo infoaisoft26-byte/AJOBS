@@ -79,7 +79,7 @@ export default function AiHiringAgent({ jobs = [], candidates = [] }: AiHiringAg
   const [interviewDate, setInterviewDate] = useState<string>(new Date(Date.now() + 86400000 * 2).toISOString().split("T")[0]);
   const [interviewTime, setInterviewTime] = useState<string>("11:00 AM IST");
   const [interviewMode, setInterviewMode] = useState<string>("Google Meet Video Call");
-  const [interviewerName, setInterviewerName] = useState<string>("Senior Engineering Director");
+  const [interviewerName, setInterviewerName] = useState<string>("");
   const [isSchedulingInterview, setIsSchedulingInterview] = useState<boolean>(false);
 
   // Final Decision & Offer Modal
@@ -90,9 +90,9 @@ export default function AiHiringAgent({ jobs = [], candidates = [] }: AiHiringAg
 
   // Offer Modal
   const [offerModalCandidate, setOfferModalCandidate] = useState<any | null>(null);
-  const [offerSalary, setOfferSalary] = useState<string>("₹22,00,000 CTC");
-  const [offerJoiningDate, setOfferJoiningDate] = useState<string>("2026-09-01");
-  const [offerDetails, setOfferDetails] = useState<string>("Senior Full Stack Engineer position with stock options and remote flexibility.");
+  const [offerSalary, setOfferSalary] = useState<string>("");
+  const [offerJoiningDate, setOfferJoiningDate] = useState<string>("");
+  const [offerDetails, setOfferDetails] = useState<string>("");
   const [isSendingOffer, setIsSendingOffer] = useState<boolean>(false);
 
   // Audit Logs & Funnel Metrics

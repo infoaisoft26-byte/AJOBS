@@ -35,17 +35,17 @@ export default function JobManagement({
   const [requiredSkills, setRequiredSkills] = useState("");
   const [experience, setExperience] = useState("Mid-Level (2-5 Years)");
   const [education, setEducation] = useState("B.Tech / MCA or similar");
-  const [location, setLocation] = useState("Bengaluru (Hybrid)");
-  const [salary, setSalary] = useState("₹18,00,000 - ₹24,00,000 PA");
-  const [benefits, setBenefits] = useState("Premium Health, Stock ESOPs, Macbook Pro");
+  const [location, setLocation] = useState("");
+  const [salary, setSalary] = useState("");
+  const [benefits, setBenefits] = useState("");
   const [interviewProcess, setInterviewProcess] = useState("Technical Screening, Architecture Round, HR culture fit");
   const [openPositions, setOpenPositions] = useState(1);
   const [status, setStatus] = useState<"Draft" | "Pending Approval" | "Approved" | "Live" | "Closed" | "Rejected">("Pending Approval");
 
   // Extended ATS fields states
   const [consultancy, setConsultancy] = useState("");
-  const [industry, setIndustry] = useState("Software / IT");
-  const [category, setCategory] = useState("Software Engineering");
+  const [industry, setIndustry] = useState("");
+  const [category, setCategory] = useState("");
   const [employmentType, setEmploymentType] = useState("Full-time");
   const [workMode, setWorkMode] = useState("Hybrid");
   const [languages, setLanguages] = useState("English");
@@ -96,8 +96,8 @@ export default function JobManagement({
     setOpenPositions(job.openPositions);
     setStatus(job.status);
     setConsultancy(job.consultancy || "");
-    setIndustry(job.industry || "Software / IT");
-    setCategory(job.category || "Software Engineering");
+    setIndustry(job.industry || "");
+    setCategory(job.category || "");
     setEmploymentType(job.employmentType || "Full-time");
     setWorkMode(job.workMode || "Hybrid");
     setLanguages(job.languages?.join(", ") || "English");

@@ -47,34 +47,24 @@ export default function EmployerPostJob({
   const [employmentType, setEmploymentType] = useState("Full-time");
   const [experienceLevel, setExperienceLevel] = useState("3-5 Years");
   const [skillInput, setSkillInput] = useState("");
-  const [skills, setSkills] = useState<string[]>(["React", "TypeScript", "Node.js"]);
+  const [skills, setSkills] = useState<string[]>([]);
 
   // Step 2: Location & Salary
-  const [location, setLocation] = useState("Bengaluru, Karnataka");
+  const [location, setLocation] = useState("");
   const [workMode, setWorkMode] = useState<"Remote" | "Hybrid" | "On-site">("Hybrid");
-  const [salaryMin, setSalaryMin] = useState("12,00,000");
-  const [salaryMax, setSalaryMax] = useState("20,00,000");
+  const [salaryMin, setSalaryMin] = useState("");
+  const [salaryMax, setSalaryMax] = useState("");
   const [openings, setOpenings] = useState(2);
-  const [education, setEducation] = useState("Bachelor's Degree in Computer Science or equivalent");
+  const [education, setEducation] = useState("");
 
   // Step 3: Description & Responsibilities
-  const [description, setDescription] = useState(
-    "We are looking for a skilled engineer to build high-performance, scalable web applications for our growing platform. You will collaborate with cross-functional teams to architect and ship mission-critical features."
-  );
-  const [responsibilities, setResponsibilities] = useState(
-    "• Design and develop performant, reliable, and testable frontend and backend services.\n• Collaborate with UI/UX designers and product managers to refine user stories.\n• Conduct code reviews and champion engineering best practices across the team."
-  );
-  const [benefits, setBenefits] = useState(
-    "• Comprehensive Health & Family Insurance\n• Flexible Working Hours & Hybrid Policy\n• Annual Learning & Certification Budget\n• Performance Bonus & ESOPs"
-  );
+  const [description, setDescription] = useState("");
+  const [responsibilities, setResponsibilities] = useState("");
+  const [benefits, setBenefits] = useState("");
   const [jdFile, setJdFile] = useState<File | null>(null);
 
   // Step 4: Screening Questions
-  const [questions, setQuestions] = useState<string[]>([
-    "How many years of commercial experience do you have with React & TypeScript?",
-    "Are you comfortable working in a Hybrid setup based out of our office location?",
-    "What is your official notice period?"
-  ]);
+  const [questions, setQuestions] = useState<string[]>([]);
   const [newQuestion, setNewQuestion] = useState("");
 
   // Step 5: Status
@@ -204,7 +194,7 @@ export default function EmployerPostJob({
     setToastMessage(null);
 
     try {
-      const salaryFormatted = `₹${salaryMin} - ₹${salaryMax} LPA`;
+      const salaryFormatted = salaryMin && salaryMax ? `₹${salaryMin} - ₹${salaryMax} LPA` : "";
       const currentUser = auth.currentUser;
       if (!currentUser || currentUser.uid !== userId) throw new Error("Your login session has expired. Please sign in again.");
       const uploadedJd = jdFile ? await uploadJobDescription(userId, jdFile) : null;
@@ -744,7 +734,7 @@ export default function EmployerPostJob({
 
                 <div className="text-right">
                   <div className="text-sm font-extrabold text-emerald-400 font-mono">
-                    ₹{salaryMin} - ₹{salaryMax} LPA
+                    {salaryMin && salaryMax ? `₹${salaryMin} - ₹${salaryMax} LPA` : "Salary not disclosed"}
                   </div>
                   <div className="text-[11px] text-slate-400">{openings} Open Position(s)</div>
                 </div>

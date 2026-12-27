@@ -460,10 +460,10 @@ function normalizeParsedData(parsed: any, rawText: string, fallbackName?: string
 
   const combinedSkills = Array.from(new Set([...allSkills, ...techSkills]));
 
-  const designation = parsed.designation || parsed.currentDesignation || parsed.currentJobTitle || "Software Professional";
+  const designation = parsed.designation || parsed.currentDesignation || parsed.currentJobTitle || "";
   const expYears = typeof parsed.totalExperienceYears === "number" 
     ? parsed.totalExperienceYears 
-    : (parseInt(parsed.totalExperience || "2") || 2);
+    : (parseInt(parsed.totalExperience || "0") || 0);
 
   return {
     fullName: name,
@@ -474,9 +474,9 @@ function normalizeParsedData(parsed: any, rawText: string, fallbackName?: string
     currentDesignation: designation,
     currentJobTitle: designation,
     currentCompany: parsed.currentCompany || "",
-    totalExperience: parsed.totalExperience || `${expYears} Years`,
+    totalExperience: parsed.totalExperience || (expYears > 0 ? `${expYears} Years` : ""),
     totalExperienceYears: expYears,
-    location: parsed.location || [parsed.city, parsed.state].filter(Boolean).join(", ") || "Remote / India",
+    location: parsed.location || [parsed.city, parsed.state].filter(Boolean).join(", "),
     city: parsed.city || "",
     state: parsed.state || "",
     skills: combinedSkills,
@@ -489,29 +489,19 @@ function normalizeParsedData(parsed: any, rawText: string, fallbackName?: string
     certifications: Array.isArray(parsed.certifications) ? parsed.certifications : [],
     summary: parsed.summary || "",
     scores: {
-      overallScore: parsed.scores?.overallScore || 85,
-      atsCompatibilityScore: parsed.scores?.atsCompatibilityScore || 88,
-      grammarScore: parsed.scores?.grammarScore || 90,
-      formattingScore: parsed.scores?.formattingScore || 85,
-      professionalSummaryScore: parsed.scores?.professionalSummaryScore || 80,
-      skillsMatchScore: parsed.scores?.skillsMatchScore || 86,
-      experienceScore: parsed.scores?.experienceScore || 82,
-      educationScore: parsed.scores?.educationScore || 90,
-      achievementsScore: parsed.scores?.achievementsScore || 78,
-      keywordOptimizationScore: parsed.scores?.keywordOptimizationScore || 84
+      overallScore: parsed.scores?.overallScore || 0,
+      atsCompatibilityScore: parsed.scores?.atsCompatibilityScore || 0,
+      grammarScore: parsed.scores?.grammarScore || 0,
+      formattingScore: parsed.scores?.formattingScore || 0,
+      professionalSummaryScore: parsed.scores?.professionalSummaryScore || 0,
+      skillsMatchScore: parsed.scores?.skillsMatchScore || 0,
+      experienceScore: parsed.scores?.experienceScore || 0,
+      educationScore: parsed.scores?.educationScore || 0,
+      achievementsScore: parsed.scores?.achievementsScore || 0,
+      keywordOptimizationScore: parsed.scores?.keywordOptimizationScore || 0
     },
-    missingSkills: parsed.missingSkills || {
-      technical: ["Docker", "Kubernetes", "AWS Cloud Solutions", "GraphQL"],
-      soft: ["Cross-functional Leadership", "Executive Presentations"],
-      certifications: ["AWS Certified Developer", "Google Cloud Associate Engineer"]
-    },
-    salaryPrediction: parsed.salaryPrediction || {
-      min: expYears > 4 ? 1600000 : 1000000,
-      max: expYears > 4 ? 2400000 : 1500000,
-      currency: "INR",
-      base: "Annual CTC",
-      basedOn: `${expYears}+ years experience in ${combinedSkills.slice(0, 3).join(", ")} software engineering.`
-    }
+    missingSkills: parsed.missingSkills || { technical: [], soft: [], certifications: [] },
+    salaryPrediction: parsed.salaryPrediction || { min: 0, max: 0, currency: "INR", base: "", basedOn: "" }
   };
 }
 

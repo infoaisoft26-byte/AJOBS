@@ -318,7 +318,7 @@ export default function EmployerApplications({
                         {app.candidateExperience || "3+ Years"}
                       </div>
                       <div className="flex flex-wrap gap-1 max-w-xs">
-                        {(app.candidateSkills || ["React", "TypeScript"]).slice(0, 3).map((sk) => (
+                        {(app.candidateSkills || []).slice(0, 3).map((sk) => (
                           <span key={sk} className="px-2 py-0.5 rounded-md bg-[#0e0a14] text-slate-300 text-[10px] font-mono border border-purple-500/20">
                             {sk}
                           </span>
@@ -471,7 +471,7 @@ export default function EmployerApplications({
                       <MapPin className="w-4 h-4 text-cyan-400 shrink-0" />
                       <div>
                         <span className="text-[10px] text-slate-400 block">Location</span>
-                        <span className="font-bold text-white">{activeDrawer.candidateLocation || "Bengaluru (Open to relocate)"}</span>
+                        <span className="font-bold text-white">{activeDrawer.candidateLocation || "Not provided"}</span>
                       </div>
                     </div>
                     <div className="p-3 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-2.5">
@@ -495,7 +495,7 @@ export default function EmployerApplications({
                 <div className="space-y-2">
                   <h4 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">Verified Technical Skills</h4>
                   <div className="flex flex-wrap gap-1.5">
-                    {(activeDrawer.candidateSkills || ["React", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS", "Docker"]).map((sk) => (
+                    {(activeDrawer.candidateSkills || []).map((sk) => (
                       <span key={sk} className="px-3 py-1 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-300 text-xs font-mono font-bold">
                         {sk}
                       </span>

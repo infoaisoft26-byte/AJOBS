@@ -9,11 +9,11 @@ interface AiJobDescriptionGeneratorProps {
 
 export default function AiJobDescriptionGenerator({ onPostGeneratedJob }: AiJobDescriptionGeneratorProps) {
   const { formatCurrency } = useGlobalMarketplace();
-  const [roleTitle, setRoleTitle] = useState("Lead AI Infrastructure Engineer");
-  const [requiredSkills, setRequiredSkills] = useState("Python, PyTorch, CUDA, Kubernetes, Distributed Systems, Ray");
+  const [roleTitle, setRoleTitle] = useState("");
+  const [requiredSkills, setRequiredSkills] = useState("");
   const [experienceLevel, setExperienceLevel] = useState("Senior (5+ Years)");
   const [workMode, setWorkMode] = useState("Hybrid");
-  const [location, setLocation] = useState("San Francisco, CA");
+  const [location, setLocation] = useState("");
   const [salaryMinUSD, setSalaryMinUSD] = useState(140000);
   const [salaryMaxUSD, setSalaryMaxUSD] = useState(190000);
   const [isGenerating, setIsGenerating] = useState(false);

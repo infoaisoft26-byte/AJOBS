@@ -20,12 +20,12 @@ export default function PostJobForm({ userId, userRole, userName, onJobPosted, o
   const [location, setLocation] = useState("");
   const [workMode, setWorkMode] = useState("Hybrid");
   const [employmentType, setEmploymentType] = useState("Full-time");
-  const [salary, setSalary] = useState("₹12,00,000 - ₹18,00,000");
+  const [salary, setSalary] = useState("");
   const [experience, setExperience] = useState("Mid-Level");
   const [education, setEducation] = useState("");
   const [openPositions, setOpenPositions] = useState(1);
-  const [industry, setIndustry] = useState("Software / IT");
-  const [category, setCategory] = useState("Software Engineering");
+  const [industry, setIndustry] = useState("");
+  const [category, setCategory] = useState("");
   const [consultancy, setConsultancy] = useState("");
   const [applyDeadline, setApplyDeadline] = useState("");
   const [expiryDate, setExpiryDate] = useState("");

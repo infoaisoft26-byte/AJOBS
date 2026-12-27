@@ -12,6 +12,7 @@ import { handleJobSubmissionRoute } from "../server/jobSubmissionRoute.js";
 import { handleAgreementOtpRoute } from "../server/agreementOtpRoute.js";
 import { handlePaymentCheckoutRoute } from "../server/paymentCheckoutRoute.js";
 import { handleCloudinarySignatureRoute } from "../server/cloudinarySignatureRoute.js";
+import { handleRecommendedCandidatesRoute } from "../server/recommendedCandidatesRoute.js";
 import { handleRecruiterLiveLeadsRoute } from "../server/recruiterLiveLeadsRoute.js";
 import { handleRecruiterAccountCenterRoute } from "../server/recruiterAccountCenterRoute.js";
 import { handleAdminProfileRepairRoute } from "../server/adminProfileRepairRoute.js";
@@ -85,6 +86,10 @@ export default async function handler(req: any, res: any) {
   }
   if (path === "/api/cloudinary/signature") {
     const handled = await handleCloudinarySignatureRoute(req, res);
+    if (handled || res.headersSent) return;
+  }
+  if (path === "/api/recruiter/recommended-candidates") {
+    const handled = await handleRecommendedCandidatesRoute(req, res);
     if (handled || res.headersSent) return;
   }
   if (path === "/api/recruiter/live-leads") {

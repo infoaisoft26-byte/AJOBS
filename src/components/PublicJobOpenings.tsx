@@ -124,7 +124,7 @@ export default function PublicJobOpenings({
             setFormName(data.name || user.name || "");
             setFormEmail(data.email || user.email || "");
             setFormPhone(data.phone || user.profileDetails?.mobileNumber || "");
-            setFormLocation(data.location || data.profileDetails?.location || "Bengaluru, India");
+            setFormLocation(data.location || data.profileDetails?.location || "");
             setFormExperience(data.experience || "1-3 Years");
             setResumeUrl(data.resumeUrl || data.resumeFileName || "");
             setResumeFileName(data.resumeFileName || "Candidate_Resume.pdf");
@@ -615,7 +615,7 @@ export default function PublicJobOpenings({
                   <div className="grid grid-cols-2 gap-2 mb-4 text-xs">
                     <div className="flex items-center gap-1.5 text-gray-300 bg-white/[0.02] px-2.5 py-1.5 rounded-xl border border-white/5">
                       <MapPin className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                      <span className="truncate">{job.location || "Bengaluru / Remote"}</span>
+                      <span className="truncate">{job.location || "Location not specified"}</span>
                     </div>
 
                     <div className="flex items-center gap-1.5 text-gray-300 bg-white/[0.02] px-2.5 py-1.5 rounded-xl border border-white/5">

@@ -38,6 +38,7 @@ import AgreementAndCheckoutModal from "../AgreementAndCheckoutModal";
 import EmployerInterviews from "../employer/EmployerInterviews";
 import EmployerMessages from "../employer/EmployerMessages";
 import EmployerAiShortlist from "../employer/EmployerAiShortlist";
+import AiMatchesView from "../hiring/AiMatchesView";
 import JobDetails from "../JobDetails";
 import { RecruiterJob, PipelineCandidate } from "./RecruiterTypes";
 
@@ -629,11 +630,14 @@ export default function RecruiterDashboard({
               )}
 
               {activeTab === "ai-matching" && (
+                <div className="space-y-6">
+                <AiMatchesView />
                 <EmployerAiShortlist
                   applications={pipelineCandidates as any}
                   onOpenCandidateDrawer={() => setActiveTab("pipeline")}
                   onOpenLiveChat={handleOpenLiveChat}
                 />
+                </div>
               )}
 
               {activeTab === "interviews" && (

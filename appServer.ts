@@ -48,6 +48,7 @@ import candidateAuthRoutes from "./server/candidateAuthRoutes.js";
 import { processPaymentAccounting } from "./server/accountingEngine.js";
 import { handleAiAssistantChat, handleAiAssistantHealth } from "./server/aiAssistantService.js";
 import { extractResumeText, parseResumeWithAI, syncParsedResumeToFirestore, extractFallbackResumeData } from "./server/resumeParserService.js";
+import { handleRecommendedCandidatesRoute } from "./server/recommendedCandidatesRoute.js";
 import { handlePaymentCheckoutRoute } from "./server/paymentCheckoutRoute.js";
 import { handleCloudinarySignatureRoute } from "./server/cloudinarySignatureRoute.js";
 import { handleAgreementOtpRoute } from "./server/agreementOtpRoute.js";
@@ -192,6 +193,10 @@ app.use("/api/candidate", applicationRoutes);
 app.use("/api/consultancy", applicationRoutes);
 app.use(async (req: any, res: any, next: any) => {
   const path = String(req.url || "").split("?")[0].replace(/\/+$/, "") || "/";
+  if (path === "/api/recruiter/recommended-candidates") {
+    const handled = await handleRecommendedCandidatesRoute(req, res);
+    if (handled || res.headersSent) return;
+  }
   if (path === "/api/payments/create-order" || path === "/api/payments/verify-return") {
     const handled = await handlePaymentCheckoutRoute(req, res);
     if (handled || res.headersSent) return;
@@ -2510,7 +2515,7 @@ Return strictly JSON format with:
   "topRankedCandidates": [
     {
       "rank": 1,
-      "name": "Rahul Sharma",
+      "name": "<name of a supplied candidate, never invented>",
       "matchScore": 92,
       "keyStrengths": ["React", "Node.js", "TypeScript", "PostgreSQL", "AWS"],
       "gapAnalysis": "None — 5/5 core skills + 6 years experience",
@@ -2518,7 +2523,7 @@ Return strictly JSON format with:
     },
     {
       "rank": 2,
-      "name": "Priya Mehta",
+      "name": "<name of a supplied candidate, never invented>",
       "matchScore": 87,
       "keyStrengths": ["React", "Node.js", "AWS Cloud", "PostgreSQL"],
       "gapAnalysis": "4/5 skills + strong AWS background",
@@ -2526,7 +2531,7 @@ Return strictly JSON format with:
     },
     {
       "rank": 3,
-      "name": "Aman Verma",
+      "name": "<name of a supplied candidate, never invented>",
       "matchScore": 81,
       "keyStrengths": ["React", "Node.js", "PostgreSQL", "Mumbai Location Match"],
       "gapAnalysis": "4/5 skills + location match",
@@ -2549,48 +2554,8 @@ Return strictly JSON format with:
     const agentResult = JSON.parse(cleanedJson);
     return res.json({ success: true, agentResult });
   } catch (err: any) {
-    console.warn("AI Hiring Agent error, sending structured fallback:", err.message);
-    return res.json({
-      success: true,
-      agentResult: {
-        roleTitle: isSeniorFullStack ? "Senior Full Stack Engineer" : "Target Position",
-        totalScanned: candidates?.length || 12,
-        shortlistedCount: 3,
-        topRankedCandidates: [
-          {
-            rank: 1,
-            name: "Rahul Sharma",
-            matchScore: 92,
-            keyStrengths: ["React", "Node.js", "TypeScript", "PostgreSQL", "AWS"],
-            gapAnalysis: "None — 5/5 core skills + 6 years experience",
-            recommendation: "Strongly Recommended — Top Match (5/5 core skills + 6 years experience)",
-          },
-          {
-            rank: 2,
-            name: "Priya Mehta",
-            matchScore: 87,
-            keyStrengths: ["React", "Node.js", "AWS Cloud", "PostgreSQL"],
-            gapAnalysis: "4/5 skills + strong AWS background",
-            recommendation: "Recommended for Technical Round",
-          },
-          {
-            rank: 3,
-            name: "Aman Verma",
-            matchScore: 81,
-            keyStrengths: ["React", "Node.js", "PostgreSQL", "Mumbai Location Match"],
-            gapAnalysis: "4/5 skills + location match",
-            recommendation: "Recommended for Initial Screening",
-          }
-        ],
-        interviewPlan: [
-          { stage: "Stage 1: AI Screening", focus: "Core Technical Verification", duration: "20 Mins" },
-          { stage: "Stage 2: Technical Deep-Dive", focus: "Architecture & Code Review", duration: "45 Mins" },
-          { stage: "Stage 3: Culture & Value Fit", focus: "Team Collaboration", duration: "30 Mins" },
-          { stage: "Stage 4: Executive Offer", focus: "Alignment & Compensation", duration: "20 Mins" }
-        ],
-        executiveSummary: "Top candidates for Senior Full Stack Engineer (Mumbai / Hybrid): Rahul Sharma (92% - 5/5 skills + 6 yrs exp), Priya Mehta (87% - 4/5 skills + AWS background), and Aman Verma (81% - 4/5 skills + location match)."
-      }
-    });
+    console.warn("AI Hiring Agent error:", err.message);
+    return res.status(503).json({ success: false, error: "AI matching is unavailable right now. Please try again later." });
   }
 });
 
