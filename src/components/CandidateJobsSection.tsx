@@ -515,14 +515,14 @@ export default function CandidateJobsSection({
               <div>
                 <span className="text-slate-500">Target Role: </span>
                 <span className="font-semibold text-slate-800">
-                  {profile?.targetRole || (profile?.preferredRoles && profile.preferredRoles[0]) || "Software Engineer"}
+                  {profile?.targetRole || (profile?.preferredRoles && profile.preferredRoles[0]) || "Role not set"}
                 </span>
               </div>
 
               <div>
                 <span className="text-slate-500">Preferred Cities: </span>
                 <span className="font-semibold text-slate-800">
-                  {profile?.preferredLocation || (profile?.preferredCities && profile.preferredCities.join(", ")) || "Bengaluru / India"}
+                  {profile?.preferredLocation || (profile?.preferredCities && profile.preferredCities.join(", ")) || "Not set"}
                 </span>
               </div>
 

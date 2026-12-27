@@ -62,11 +62,11 @@ export default function CandidateDatabaseTab({
     fullName: "",
     email: "",
     phone: "",
-    city: "Bengaluru",
-    targetRole: "Software Engineer",
-    totalExperienceYears: 3,
-    highestQualification: "Bachelor's Degree",
-    keySkills: "React, TypeScript, Node.js",
+    city: "",
+    targetRole: "",
+    totalExperienceYears: 0,
+    highestQualification: "",
+    keySkills: "",
     currentCompany: "",
     currentCtc: "",
     expectedCtc: ""
@@ -387,7 +387,7 @@ export default function CandidateDatabaseTab({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400 text-[11px]">
-                      <span className="text-slate-300 font-medium">{cand.targetRole || "Software Engineer"}</span>
+                      <span className="text-slate-300 font-medium">{cand.targetRole || "Role not provided"}</span>
                       <span>•</span>
                       <span className="flex items-center"><Mail className="w-3 h-3 mr-1 text-slate-500" /> {cand.email}</span>
                       {cand.phone && (

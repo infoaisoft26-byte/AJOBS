@@ -83,7 +83,7 @@ export default function CrmAiShortlistView({
         id: c.id,
         relevanceScore: Math.max(50, 95 - i * 8),
         explanation: "Good overlapping credentials matching key keywords specified in query.",
-        matchedSkills: c.skills?.slice(0, 2) || ["React", "TypeScript"],
+        matchedSkills: c.skills?.slice(0, 2) || [],
         missingSkills: []
       })));
       setExtractedQueryInfo("Extracted basic technology constraints and skill keywords.");

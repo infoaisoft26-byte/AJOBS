@@ -60,9 +60,9 @@ export default function CandidatePreLaunchProfile({
         setCandidateData(data);
         setEditName(data.name || user.name);
         setEditPhone(data.phone || user.phone || "");
-        setEditTargetRole(data.targetRole || "Software Engineer");
-        setEditLocation(data.location || "Remote / India");
-        setEditExperience(data.experience || "1-3 Years");
+        setEditTargetRole(data.targetRole || "");
+        setEditLocation(data.location || "");
+        setEditExperience(data.experience || "");
         setEditSkillsStr(Array.isArray(data.skills) ? data.skills.join(", ") : "");
       } else {
         // Initialize if not present
@@ -71,10 +71,10 @@ export default function CandidatePreLaunchProfile({
           name: user.name,
           email: user.email,
           phone: user.phone || "",
-          targetRole: "Software Engineer",
-          location: "Remote / India",
-          experience: "1-3 Years",
-          skills: ["React", "TypeScript", "Node.js"],
+          targetRole: "",
+          location: "",
+          experience: "",
+          skills: [],
           resumeUrl: user.resumeURL || "",
           resumeFileName: user.resumeURL ? "Uploaded_Resume.pdf" : "",
           updatedAt: new Date().toISOString()
@@ -83,10 +83,10 @@ export default function CandidatePreLaunchProfile({
         setCandidateData(initialData);
         setEditName(user.name);
         setEditPhone(user.phone || "");
-        setEditTargetRole("Software Engineer");
-        setEditLocation("Remote / India");
-        setEditExperience("1-3 Years");
-        setEditSkillsStr("React, TypeScript, Node.js");
+        setEditTargetRole("");
+        setEditLocation("");
+        setEditExperience("");
+        setEditSkillsStr("");
       }
     } catch (err) {
       console.error("[PreLaunch Profile Error]:", err);
@@ -332,7 +332,7 @@ export default function CandidatePreLaunchProfile({
                     <Briefcase className="w-3.5 h-3.5 text-blue-400" />
                     <span>Target Role</span>
                   </div>
-                  <p className="text-sm font-bold text-white">{candidateData.targetRole || "Software Engineer"}</p>
+                  <p className="text-sm font-bold text-white">{candidateData.targetRole || "Not provided"}</p>
                 </div>
 
                 {/* Location */}
@@ -341,7 +341,7 @@ export default function CandidatePreLaunchProfile({
                     <MapPin className="w-3.5 h-3.5 text-blue-400" />
                     <span>Preferred Location</span>
                   </div>
-                  <p className="text-sm font-bold text-white">{candidateData.location || "Remote / India"}</p>
+                  <p className="text-sm font-bold text-white">{candidateData.location || ""}</p>
                 </div>
 
                 {/* Phone */}
@@ -359,7 +359,7 @@ export default function CandidatePreLaunchProfile({
                     <Award className="w-3.5 h-3.5 text-blue-400" />
                     <span>Experience Level</span>
                   </div>
-                  <p className="text-sm font-bold text-white">{candidateData.experience || "1-3 Years"}</p>
+                  <p className="text-sm font-bold text-white">{candidateData.experience || ""}</p>
                 </div>
 
               </div>

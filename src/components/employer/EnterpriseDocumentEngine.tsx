@@ -11,11 +11,11 @@ export default function EnterpriseDocumentEngine({ companyName }: EnterpriseDocu
   const [letterType, setLetterType] = useState<LetterType>("Offer Letter");
   
   // Custom letter parameters
-  const [candidateName, setCandidateName] = useState("Aryan Sharma");
-  const [jobTitle, setJobTitle] = useState("Senior Frontend Engineer");
+  const [candidateName, setCandidateName] = useState("");
+  const [jobTitle, setJobTitle] = useState("");
   const [effectiveDate, setEffectiveDate] = useState(new Date().toISOString().split("T")[0]);
-  const [ctcPackage, setCtcPackage] = useState("₹18,50,000 PA");
-  const [signatoryName, setSignatoryName] = useState("Ananya Rao");
+  const [ctcPackage, setCtcPackage] = useState("");
+  const [signatoryName, setSignatoryName] = useState("");
   const [signatoryTitle, setSignatoryTitle] = useState("Chief Sourcing Officer");
   const [includeEmblem, setIncludeEmblem] = useState(true);
   const [includeSeal, setIncludeSeal] = useState(true);
