@@ -349,13 +349,13 @@ async function fetchRealCandidatePool(): Promise<any[]> {
           name: data.name || data.fullName || existing.name || "Candidate",
           email: data.email || existing.email || "",
           phone: data.phone || existing.phone || "",
-          currentTitle: data.currentTitle || data.headline || existing.currentTitle || "Software Engineer",
-          totalExperience: parseFloat(data.totalExperience || data.experienceYears || existing.totalExperience || 4),
+          currentTitle: data.currentTitle || data.headline || existing.currentTitle || "",
+          totalExperience: parseFloat(data.totalExperience || data.experienceYears || existing.totalExperience || 0),
           skills: Array.isArray(data.skills) ? data.skills : (data.skills ? String(data.skills).split(",") : existing.skills || []),
           education: data.education || existing.education || "",
           certifications: Array.isArray(data.certifications) ? data.certifications : existing.certifications || [],
-          location: data.location || existing.location || "Mumbai",
-          noticePeriod: data.noticePeriod || existing.noticePeriod || "30 Days",
+          location: data.location || existing.location || "",
+          noticePeriod: data.noticePeriod || existing.noticePeriod || "",
           resumeUrl: data.resumeUrl || existing.resumeUrl || "",
           applicationStatus: data.applicationStatus || existing.applicationStatus || "applied"
         });
@@ -371,13 +371,13 @@ async function fetchRealCandidatePool(): Promise<any[]> {
             name: data.name || data.displayName || "Registered Candidate",
             email: data.email || "",
             phone: data.phone || "",
-            currentTitle: data.title || "Full Stack Developer",
-            totalExperience: 4,
-            skills: data.skills || ["React", "Node.js", "TypeScript", "PostgreSQL"],
-            education: data.education || "B.Tech",
+            currentTitle: data.title || "",
+            totalExperience: parseFloat(data.totalExperience || data.experienceYears || 0) || 0,
+            skills: data.skills || [],
+            education: data.education || "",
             certifications: [],
-            location: data.city || "Mumbai",
-            noticePeriod: "30 Days",
+            location: data.city || "",
+            noticePeriod: data.noticePeriod || "",
             resumeUrl: data.resumeUrl || "",
             applicationStatus: "applied"
           });
@@ -416,7 +416,7 @@ function calculateCandidateMatchScore(candidate: any, jd: any, weights: any) {
   // 2. Experience Match (Weight 20%)
   const expMin = parseFloat(jd.experienceMin || 4);
   const expMax = parseFloat(jd.experienceMax || 7);
-  const candExp = parseFloat(candidate.totalExperience || 4);
+  const candExp = parseFloat(candidate.totalExperience || 0);
 
   let experienceScore = 100;
   if (candExp < expMin) {
