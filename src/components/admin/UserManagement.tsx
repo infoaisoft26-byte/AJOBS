@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from "react";
-import { collection, doc, setDoc } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, query, setDoc, where, writeBatch } from "firebase/firestore";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { Ban, Building2, Chrome, Clock, Code, Delete, Eye, Filter, Inspect, Key, Plus, Rows, Search, ShieldCheck, Table, Trash2, User, UserPlus, Users, View } from "lucide-react";
 import { auth, db } from "../../firebase";
@@ -77,14 +77,68 @@ export default function UserManagement({
     if (!selectedUserForDetail) return;
     setIsSubmitting(true);
     try {
-      await setDoc(doc(db, "users", selectedUserForDetail.uid), { ...editProfile, adminUpdatedAt: new Date().toISOString(), adminUpdatedBy: auth.currentUser?.uid || "admin" }, { merge: true });
-      const logId = "log_" + Math.random().toString(36).slice(2, 11);
-      await setDoc(doc(db, "audit_logs", logId), { id: logId, userId: selectedUserForDetail.uid, userName: editProfile.name, role: "Super Admin", action: "UPDATE", category: "User Profile", description: "Admin edited user profile fields and internal note.", createdAt: new Date().toISOString() });
-      setSelectedUserForDetail({ ...selectedUserForDetail, ...editProfile } as UserProfile);
+      const uid = selectedUserForDetail.uid;
+      const now = new Date().toISOString();
+      const actorUid = auth.currentUser?.uid || "admin";
+      const publicProfile = {
+        name: editProfile.name.trim(),
+        fullName: editProfile.name.trim(),
+        phone: editProfile.phone.trim(),
+        mobile: editProfile.phone.trim(),
+        companyName: editProfile.companyName.trim(),
+        location: editProfile.location.trim(),
+        adminUpdatedAt: now,
+        adminUpdatedBy: actorUid
+      };
+      const batch = writeBatch(db);
+      const rootRef = doc(db, "users", uid);
+      batch.set(rootRef, { ...publicProfile, adminNote: editProfile.adminNote.trim() }, { merge: true });
+
+      // Update only profile documents that already exist; never create empty shadow profiles.
+      const profileCollections = selectedUserForDetail.role === "candidate"
+        ? ["candidates", "candidate_profiles", "candidateProfiles"]
+        : selectedUserForDetail.role === "consultancy"
+          ? ["consultancies", "recruiters", "recruiter_profiles"]
+          : ["recruiters", "recruiter_profiles", "employers"];
+      const profileRefs = new Map<string, ReturnType<typeof doc>>();
+      for (const collectionName of profileCollections) {
+        const existing = await getDoc(doc(db, collectionName, uid));
+        if (existing.exists()) profileRefs.set(existing.ref.path, existing.ref);
+        const byUserId = await getDocs(query(collection(db, collectionName), where("userId", "==", uid)));
+        byUserId.docs.forEach(snapshot => profileRefs.set(snapshot.ref.path, snapshot.ref));
+      }
+      profileRefs.forEach(ref => batch.set(ref, publicProfile, { merge: true }));
+
+      const auditRef = doc(collection(db, "audit_logs"));
+      batch.set(auditRef, {
+        userId: uid,
+        userName: editProfile.name.trim(),
+        userEmail: selectedUserForDetail.email,
+        role: "Super Admin",
+        action: "UPDATE",
+        category: "User Profile",
+        description: "Admin updated the user's account profile and linked role profile records.",
+        before: {
+          name: selectedUserForDetail.name || "",
+          phone: (selectedUserForDetail as any).phone || "",
+          companyName: (selectedUserForDetail as any).companyName || "",
+          location: (selectedUserForDetail as any).location || ""
+        },
+        after: publicProfile,
+        updatedCollections: ["users", ...Array.from(profileRefs.keys())],
+        createdAt: now,
+        createdBy: actorUid
+      });
+      await batch.commit();
+      setSelectedUserForDetail({ ...selectedUserForDetail, ...publicProfile, adminNote: editProfile.adminNote } as UserProfile);
       onRefresh();
-      alert("Profile updated.");
-    } catch (error) { console.error(error); alert("Could not update profile. Check admin permissions."); }
-    finally { setIsSubmitting(false); }
+      alert("Profile updated in the account and linked profile records. Audit history saved.");
+    } catch (error) {
+      console.error("Admin profile update failed:", error);
+      alert("Could not update all profile records. No success was reported; check Firestore permissions and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleCreateReminder = async () => {
