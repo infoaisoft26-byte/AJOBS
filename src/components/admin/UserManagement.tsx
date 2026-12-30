@@ -18,6 +18,9 @@ export default function UserManagement({
   const [selectedRole, setSelectedRole] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [selectedUserForDetail, setSelectedUserForDetail] = useState<UserProfile | null>(null);
+  const [editProfile, setEditProfile] = useState({ name: "", phone: "", companyName: "", location: "", adminNote: "" });
+  const [reminderText, setReminderText] = useState("");
+  const [reminderDate, setReminderDate] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [createError, setCreateError] = useState("");
@@ -63,6 +66,36 @@ export default function UserManagement({
     const value = (u as any).lastActiveAt || u.lastLogin || u.createdAt;
     const date = value ? new Date(value) : null;
     return date && !Number.isNaN(date.getTime()) ? date.toLocaleString() : "No activity recorded";
+  };
+
+  const handleSelectUser = (user: UserProfile) => {
+    setSelectedUserForDetail(user);
+    setEditProfile({ name: user.name || "", phone: (user as any).phone || "", companyName: (user as any).companyName || "", location: (user as any).location || "", adminNote: (user as any).adminNote || "" });
+  };
+
+  const handleSaveProfile = async () => {
+    if (!selectedUserForDetail) return;
+    setIsSubmitting(true);
+    try {
+      await setDoc(doc(db, "users", selectedUserForDetail.uid), { ...editProfile, adminUpdatedAt: new Date().toISOString(), adminUpdatedBy: auth.currentUser?.uid || "admin" }, { merge: true });
+      const logId = "log_" + Math.random().toString(36).slice(2, 11);
+      await setDoc(doc(db, "audit_logs", logId), { id: logId, userId: selectedUserForDetail.uid, userName: editProfile.name, role: "Super Admin", action: "UPDATE", category: "User Profile", description: "Admin edited user profile fields and internal note.", createdAt: new Date().toISOString() });
+      setSelectedUserForDetail({ ...selectedUserForDetail, ...editProfile } as UserProfile);
+      onRefresh();
+      alert("Profile updated.");
+    } catch (error) { console.error(error); alert("Could not update profile. Check admin permissions."); }
+    finally { setIsSubmitting(false); }
+  };
+
+  const handleCreateReminder = async () => {
+    if (!selectedUserForDetail || !reminderText.trim() || !reminderDate) return;
+    setIsSubmitting(true);
+    try {
+      const reminderId = "rem_" + Math.random().toString(36).slice(2, 11);
+      await setDoc(doc(db, "admin_reminders", reminderId), { id: reminderId, userId: selectedUserForDetail.uid, userName: selectedUserForDetail.name, userEmail: selectedUserForDetail.email, note: reminderText.trim(), remindAt: new Date(reminderDate).toISOString(), status: "open", createdBy: auth.currentUser?.uid || "admin", createdAt: new Date().toISOString() });
+      setReminderText(""); setReminderDate(""); alert("Admin reminder saved.");
+    } catch (error) { console.error(error); alert("Could not save reminder. Check admin permissions."); }
+    finally { setIsSubmitting(false); }
   };
 
   const handleToggleSuspend = async (user: UserProfile) => {
@@ -361,7 +394,7 @@ export default function UserManagement({
                   return (
                     <div className="flex justify-end gap-1.5 whitespace-nowrap">
                       <button
-                        onClick={() => setSelectedUserForDetail(u)}
+                        onClick={() => handleSelectUser(u)}
                         className="p-1.5 bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white rounded-lg transition-all cursor-pointer inline-flex items-center"
                         title="Inspect User Details"
                       >
@@ -442,6 +475,22 @@ export default function UserManagement({
                       <strong className="text-emerald-400">Enabled</strong>
                     </div>
                   </div>
+                </div>
+
+                <div className="space-y-2 border-t border-white/5 pt-3">
+                  <span className="text-[9px] font-mono font-bold text-gray-500 uppercase tracking-widest">Editable profile details</span>
+                  <input value={editProfile.name} onChange={e => setEditProfile({ ...editProfile, name: e.target.value })} placeholder="Full name" className="w-full bg-neutral-900 border border-white/10 rounded-lg p-2 text-white" />
+                  <input value={editProfile.phone} onChange={e => setEditProfile({ ...editProfile, phone: e.target.value })} placeholder="Phone" className="w-full bg-neutral-900 border border-white/10 rounded-lg p-2 text-white" />
+                  <input value={editProfile.companyName} onChange={e => setEditProfile({ ...editProfile, companyName: e.target.value })} placeholder="Company / agency" className="w-full bg-neutral-900 border border-white/10 rounded-lg p-2 text-white" />
+                  <input value={editProfile.location} onChange={e => setEditProfile({ ...editProfile, location: e.target.value })} placeholder="Location" className="w-full bg-neutral-900 border border-white/10 rounded-lg p-2 text-white" />
+                  <textarea value={editProfile.adminNote} onChange={e => setEditProfile({ ...editProfile, adminNote: e.target.value })} placeholder="Private admin note" rows={3} className="w-full bg-neutral-900 border border-white/10 rounded-lg p-2 text-white" />
+                  <button disabled={isSubmitting} onClick={handleSaveProfile} className="w-full py-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 rounded-lg text-white font-bold">Save profile changes</button>
+                </div>
+                <div className="space-y-2 border-t border-white/5 pt-3">
+                  <span className="text-[9px] font-mono font-bold text-gray-500 uppercase tracking-widest">Admin reminder</span>
+                  <textarea value={reminderText} onChange={e => setReminderText(e.target.value)} placeholder="Reminder note / follow-up action" rows={2} className="w-full bg-neutral-900 border border-white/10 rounded-lg p-2 text-white" />
+                  <input type="datetime-local" value={reminderDate} onChange={e => setReminderDate(e.target.value)} className="w-full bg-neutral-900 border border-white/10 rounded-lg p-2 text-white" />
+                  <button disabled={isSubmitting || !reminderText.trim() || !reminderDate} onClick={handleCreateReminder} className="w-full py-2 bg-amber-600 hover:bg-amber-500 disabled:opacity-50 rounded-lg text-white font-bold">Save reminder</button>
                 </div>
 
                 {/* Actual activity timestamp */}
