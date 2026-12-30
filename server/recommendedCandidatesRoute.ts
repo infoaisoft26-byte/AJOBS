@@ -110,8 +110,25 @@ export async function handleRecommendedCandidatesRoute(req: Request, res: Respon
     if (requested && !owned.has(requested)) return fail(403, "JOB_NOT_OWNED", "You can only view matches for your own jobs.");
     const jobId = requested || jobs.find((j) => j.approved)?.id || jobs[0]?.id || "";
     const approved = Boolean(jobs.find((j) => j.id === jobId)?.approved);
-    const matches = approved ? matchCandidates(owned.get(jobId), await loadCandidates(db)) : [];
-    res.json({ success: true, jobs, jobId, approved, matches });
+    const rankedMatches = approved ? matchCandidates(owned.get(jobId), await loadCandidates(db)) : [];
+    // Give recruiters five real, skill-matched suggestions from the strongest
+    // match pool. Shuffle only the qualified pool (never invent candidate records).
+    const pool = [...rankedMatches.slice(0, 20)];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const matches = pool.slice(0, 5);
+    res.json({
+      success: true,
+      jobs,
+      jobId,
+      approved,
+      matches,
+      recommendationCount: matches.length,
+      recommendationMode: "five_randomized_skill_matched_candidates",
+      qualifiedPoolSize: rankedMatches.length
+    });
     return true;
   } catch (err: any) {
     console.error("[recommended-candidates]", err?.message || err);
