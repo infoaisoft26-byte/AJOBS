@@ -100,8 +100,15 @@ export async function handleAdminOnboardingApprovalRoute(req: Request, res: Resp
       const kycOk = [user.kycStatus,user.verificationStatus,vr?.kycStatus,vr?.verificationStatus,kp?.kycStatus].some(okKyc);
       const agmtOk = [user.agreementStatus,ag?.status].some(okAgreement) || Boolean(ag?.acceptedAt || ag?.signedAt);
       const payOk = [user.paymentStatus,p?.status,po?.status,sub?.paymentStatus].some(okPayment) || norm(sub?.status)==="active";
+      const manualOverride = body.manualOverride === true;
+      const overrideReason = String(body.adminNotes || body.overrideReason || "").trim();
+      const adminUid = String(body.adminUid || body.reqAdminUid || "").trim();
+      if (manualOverride && (!adminUid || overrideReason.length < 10)) {
+        res.status(400).json({ success:false, error:"MANUAL_OVERRIDE_REASON_REQUIRED", message:"A verified admin session and a reason of at least 10 characters are required for manual activation." });
+        return true;
+      }
 
-      if (!kycOk || !agmtOk || !payOk) {
+      if ((!kycOk || !agmtOk || !payOk) && !manualOverride) {
         res.status(400).json({
           success:false,
           error:"PREREQUISITES_MISSING",
@@ -118,13 +125,44 @@ export async function handleAdminOnboardingApprovalRoute(req: Request, res: Resp
 
       const now = new Date().toISOString();
       const reviewedBy = body.reviewedBy || "Super Admin";
+      const missingStages = [
+        !kycOk ? "kyc" : "",
+        !agmtOk ? "agreement" : "",
+        !payOk ? "payment" : ""
+      ].filter(Boolean);
       const updates = {
         accountStatus:"active", status:"active", isActive:true, isApproved:true,
-        kycStatus:"verified", agreementStatus:"accepted", paymentStatus:"paid",
+        kycStatus: kycOk ? "verified" : "admin_approved_override",
+        agreementStatus: agmtOk ? "accepted" : "admin_waived",
+        paymentStatus: payOk ? "paid" : "admin_verified_override",
         subscriptionStatus: sub?.status || "active",
+        manualApprovalOverride: manualOverride && missingStages.length > 0,
+        manualApprovalStages: manualOverride ? missingStages : [],
+        manualApprovalReason: manualOverride ? overrideReason : "",
+        manualApprovalAt: manualOverride ? now : null,
+        manualApprovalBy: manualOverride ? adminUid : "",
         approvedAt:now, approvedBy:reviewedBy, adminNotes:body.adminNotes || "", updatedAt:now
       };
       const batch = db.batch();
+      if (manualOverride && !agmtOk) {
+        const agreementId = ag?.id || `admin_waived_${uid}`;
+        batch.set(db.collection("agreements").doc(agreementId), {
+          id: agreementId, agreementId, userId: uid, userEmail: user.email || "",
+          status: "admin_waived", adminWaived: true, waiverReason: overrideReason,
+          waivedBy: adminUid, waivedAt: now, createdAt: ag?.createdAt || now, updatedAt: now,
+          planSummary: ag?.planSummary || { planName: "AIJOBS Database Access Plan", validityDays: 30 }
+        }, { merge:true });
+      }
+      if (manualOverride && !payOk) {
+        const paymentId = `admin_verified_${uid}_${Date.now()}`;
+        batch.set(db.collection("payments").doc(paymentId), {
+          paymentId, userId: uid, status: "verified", paymentStatus: "verified",
+          source: "admin_manual_override", manuallyVerified: true,
+          verifiedBy: adminUid, reviewedBy, reason: overrideReason,
+          amount: Number(user.paymentAmount || user.amountDue || 0),
+          currency: user.paymentCurrency || "INR", createdAt: now, verifiedAt: now
+        }, { merge:true });
+      }
       batch.set(db.collection("users").doc(uid), updates, {merge:true});
       if (norm(user.role)==="recruiter") {
         batch.set(db.collection("recruiters").doc(uid), updates, {merge:true});
@@ -134,12 +172,32 @@ export async function handleAdminOnboardingApprovalRoute(req: Request, res: Resp
       if (["consultancy","agency"].includes(norm(user.role))) batch.set(db.collection("consultancies").doc(uid), updates, {merge:true});
       batch.set(db.collection("onboarding_timelines").doc(`tl_${uid}_${Date.now()}`), {
         userId:uid, stage:"ACCOUNT_ACTIVATED", title:"Account Activated & Granted Workspace Access",
-        description:`Final clearance granted by ${reviewedBy}. KYC, agreement and payment verified from canonical records.`,
-        timestamp:now, actor:reviewedBy
+        description: manualOverride && missingStages.length
+          ? `Final clearance granted by ${reviewedBy} using a documented manual override for: ${missingStages.join(", ")}. Reason: ${overrideReason}`
+          : `Final clearance granted by ${reviewedBy}. KYC, agreement and payment verified from canonical records.`,
+        timestamp:now, actor:reviewedBy, actorUid: adminUid || "",
+        manualOverride: manualOverride && missingStages.length > 0,
+        overrideStages: manualOverride ? missingStages : [],
+        overrideReason: manualOverride ? overrideReason : ""
       });
+      if (manualOverride && missingStages.length) {
+        batch.set(db.collection("audit_logs").doc(`manual_approval_${uid}_${Date.now()}`), {
+          action:"ADMIN_MANUAL_APPROVAL_OVERRIDE", targetUserId:uid,
+          performedBy:adminUid, reviewedBy, stages:missingStages,
+          reason:overrideReason, timestamp:now, source:"admin_onboarding_control_center"
+        });
+      }
       await batch.commit();
 
-      res.json({success:true,message:"Account approved and full workspace privileges activated.",accountStatus:"active"});
+      res.json({
+        success:true,
+        message: manualOverride && missingStages.length
+          ? `Account activated with documented admin override for: ${missingStages.join(", ")}.`
+          : "Account approved and full workspace privileges activated.",
+        accountStatus:"active",
+        manualOverride: manualOverride && missingStages.length > 0,
+        overriddenStages: manualOverride ? missingStages : []
+      });
       return true;
     }
 
