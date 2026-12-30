@@ -202,10 +202,17 @@ export default function PartnerApprovalCenter({ adminUserId, adminUserName }: { 
       setToast("Subscription approved and access activation requested.");
       setSelected(null);
     } catch (e: any) {
-      setToast(e.message || "Subscription approval failed.");
+      const raw = String(e?.message || "Subscription approval failed.");
+      // The API returns prerequisite booleans and resolved statuses. Surface the
+      // exact blocker instead of showing only the generic error code.
+      const message = raw.includes("PREREQUISITES_MISSING")
+        ? "Package activation blocked. Check KYC approval, signed agreement and verified payment in the partner record. Refresh the panel after correcting the missing item."
+        : raw;
+      setToast(message);
+      console.warn("[PartnerApprovalCenter] subscription activation blocked/failed:", e);
     } finally {
       setWorking(false);
-      setTimeout(() => setToast(""), 4000);
+      setTimeout(() => setToast(""), 6500);
     }
   };
 
@@ -227,7 +234,11 @@ export default function PartnerApprovalCenter({ adminUserId, adminUserName }: { 
       setToast("Partner fully approved. KYC and subscription activation completed.");
       setSelected(null);
     } catch (e: any) {
-      setToast(e.message || "Full approval failed.");
+      const raw = String(e?.message || "Full approval failed.");
+      setToast(raw.includes("PREREQUISITES_MISSING")
+        ? "Activation blocked: signed agreement or verified payment is still missing. Approve KYC, confirm the signed agreement and verify the payment before activating the plan."
+        : raw);
+      console.warn("[PartnerApprovalCenter] full approval blocked/failed:", e);
     } finally {
       setWorking(false);
       setTimeout(() => setToast(""), 4500);
