@@ -5,6 +5,7 @@ import {
   RefreshCw, Search, ShieldAlert, ShieldCheck, UserCheck, UserX, Users, X 
 } from "lucide-react";
 import { parseJsonResponse } from "../../utils/apiHelper";
+import { auth } from "../../firebase";
 
 export default function OnboardingControlCenter() {
   const [users, setUsers] = useState<any[]>([]);
@@ -22,10 +23,16 @@ export default function OnboardingControlCenter() {
   const [toastMessage, setToastMessage] = useState("");
   const [adminNotes, setAdminNotes] = useState("");
 
+  const getAdminHeaders = async () => {
+    const token = await auth.currentUser?.getIdToken(true);
+    if (!token) throw new Error("Admin session expired. Please sign in again.");
+    return { Authorization: `Bearer ${token}` };
+  };
+
   const fetchOnboardingUsers = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/admin/onboarding-list?status=${statusFilter}&role=${roleFilter}&search=${encodeURIComponent(search)}`);
+      const res = await fetch(`/api/admin/onboarding-list?status=${statusFilter}&role=${roleFilter}&search=${encodeURIComponent(search)}`, { headers: await getAdminHeaders() });
       const data = await parseJsonResponse(res);
       if (data.success && data.users) {
         setUsers(data.users);
@@ -55,7 +62,7 @@ export default function OnboardingControlCenter() {
     try {
       const res = await fetch("/api/kyc/send-link", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(await getAdminHeaders()) },
         body: JSON.stringify({
           userId: user.uid,
           userEmail: user.email,
@@ -232,7 +239,7 @@ export default function OnboardingControlCenter() {
     setTimelineModalUser(user);
     setTimelineLoading(true);
     try {
-      const res = await fetch(`/api/onboarding/timeline?userId=${user.uid}`);
+      const res = await fetch(`/api/onboarding/timeline?userId=${user.uid}`, { headers: await getAdminHeaders() });
       const data = await parseJsonResponse(res);
       if (data.success) {
         setTimelineEvents(data.timeline || []);
