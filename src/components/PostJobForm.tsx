@@ -45,8 +45,8 @@ export default function PostJobForm({ userId, userRole, userName, onJobPosted, o
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim() || !companyName.trim() || !location.trim() || !description.trim() || !requiredSkills.trim()) {
-      setErrorMsg("Please fill out all required fields marked with *.");
+    if (!title.trim() || !companyName.trim() || !location.trim() || !description.trim()) {
+      setErrorMsg("Please complete the required fields: job title, company, location and job description.");
       return;
     }
     if (!feePolicyConfirmed) {
@@ -90,7 +90,14 @@ export default function PostJobForm({ userId, userRole, userName, onJobPosted, o
         location: location.trim(),
         workMode,
         type: employmentType,
-        salary,
+        salary: salary.trim(),
+        salaryDisclosure: salary.trim() ? "provided" : "not_disclosed",
+        datePosted: new Date().toISOString().slice(0, 10),
+        validThrough: applyDeadline || expiryDate || "",
+        employmentType: [employmentType.toUpperCase().replace(/[^A-Z_]/g, "_")],
+        jobLocationType: workMode === "Remote" ? "TELECOMMUTE" : undefined,
+        hiringOrganization: { name: companyName.trim() },
+        jobLocation: { address: location.trim() },
         experience,
         education: education.trim(),
         openings: openPositions,
@@ -212,7 +219,7 @@ export default function PostJobForm({ userId, userRole, userName, onJobPosted, o
             <span>Create New Job Vacancy</span>
           </h2>
           <p className="text-xs text-gray-400 mt-1">
-            Fill out the details below to register a vacancy. Newly posted jobs default to <strong className="text-amber-400">Pending Approval</strong> state.
+            Complete the job details in a familiar, structured format. Salary is optional. New jobs are <strong className="text-amber-400">Pending Approval</strong> state.
           </p>
         </div>
         {onCancel && (
@@ -320,7 +327,7 @@ export default function PostJobForm({ userId, userRole, userName, onJobPosted, o
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-1">
-              <label className="block text-gray-400 font-bold">Compensation / Salary *</label>
+              <label className="block text-gray-400 font-bold">Salary (optional)</label>
               <div className="relative">
                 <DollarSign className="absolute left-3 top-2.5 w-4 h-4 text-gray-500" />
                 <input
@@ -328,7 +335,7 @@ export default function PostJobForm({ userId, userRole, userName, onJobPosted, o
                   required
                   value={salary}
                   onChange={e => setSalary(e.target.value)}
-                  placeholder="e.g. ₹12,00,000 - ₹18,00,000"
+                  placeholder="Optional — e.g. ₹50,000–₹70,000 per month"
                   className="w-full bg-neutral-900 border border-white/10 rounded-xl pl-10 pr-3 py-2 text-white focus:outline-none focus:border-indigo-500 font-mono"
                 />
               </div>
