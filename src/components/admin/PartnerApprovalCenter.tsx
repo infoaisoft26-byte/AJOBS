@@ -168,7 +168,19 @@ export default function PartnerApprovalCenter({ adminUserId, adminUserName }: { 
       body: JSON.stringify(body)
     });
     const data = await parseJsonResponse(res);
-    if (!res.ok || data.success === false) throw new Error(data.message || data.error || "Action failed.");
+    if (!res.ok || data.success === false) {
+      if (data.error === "PREREQUISITES_MISSING" && data.prerequisites) {
+        const p = data.prerequisites;
+        const missing = [
+          !p.kycApproved ? "KYC approval" : "",
+          !p.agreementSigned ? "signed agreement" : "",
+          !p.paymentVerified ? "verified payment" : ""
+        ].filter(Boolean);
+        const s = data.resolvedStatus || {};
+        throw new Error(`PREREQUISITES_MISSING: Missing ${missing.join(", ") || "required checks"}. Current records — KYC: ${s.kyc || "pending"}; Agreement: ${s.agreement || "pending"}; Payment: ${s.payment || "pending"}.`);
+      }
+      throw new Error(data.message || data.error || "Action failed.");
+    }
     return data;
   };
 
@@ -205,10 +217,7 @@ export default function PartnerApprovalCenter({ adminUserId, adminUserName }: { 
       const raw = String(e?.message || "Subscription approval failed.");
       // The API returns prerequisite booleans and resolved statuses. Surface the
       // exact blocker instead of showing only the generic error code.
-      const message = raw.includes("PREREQUISITES_MISSING")
-        ? "Package activation blocked. Check KYC approval, signed agreement and verified payment in the partner record. Refresh the panel after correcting the missing item."
-        : raw;
-      setToast(message);
+      setToast(raw);
       console.warn("[PartnerApprovalCenter] subscription activation blocked/failed:", e);
     } finally {
       setWorking(false);
@@ -235,9 +244,7 @@ export default function PartnerApprovalCenter({ adminUserId, adminUserName }: { 
       setSelected(null);
     } catch (e: any) {
       const raw = String(e?.message || "Full approval failed.");
-      setToast(raw.includes("PREREQUISITES_MISSING")
-        ? "Activation blocked: signed agreement or verified payment is still missing. Approve KYC, confirm the signed agreement and verify the payment before activating the plan."
-        : raw);
+      setToast(raw);
       console.warn("[PartnerApprovalCenter] full approval blocked/failed:", e);
     } finally {
       setWorking(false);
