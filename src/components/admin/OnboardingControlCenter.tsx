@@ -204,7 +204,14 @@ export default function OnboardingControlCenter() {
   };
 
   // 6. Final Approve Account
-  const handleApproveAccount = async (user: any) => {
+  const handleApproveAccount = async (user: any, manualOverride = false) => {
+    if (manualOverride) {
+      if (adminNotes.trim().length < 10) {
+        showToast("Manual approval requires an audit reason of at least 10 characters.");
+        return;
+      }
+      if (!window.confirm("Confirm manual admin override? Missing KYC/agreement/payment steps will be recorded as explicit admin exceptions, not as genuine user signatures or gateway payments.")) return;
+    }
     setActionLoading(true);
     try {
       const res = await fetch("/api/admin/approve-account", {
@@ -213,12 +220,13 @@ export default function OnboardingControlCenter() {
         body: JSON.stringify({
           targetUserId: user.uid,
           reviewedBy: "Super Admin",
-          adminNotes: adminNotes || "All prerequisites verified."
+          adminNotes: adminNotes || "All prerequisites verified.",
+          manualOverride
         })
       });
       const data = await parseJsonResponse(res);
       if (data.success) {
-        showToast(`Account ${user.email} ACTIVATED. Workspace access granted.`);
+        showToast(data.manualOverride ? `Account ${user.email} activated with audited manual override for: ${(data.overriddenStages || []).join(", ") || "none"}.` : `Account ${user.email} ACTIVATED. Workspace access granted.`);
         setSelectedUser(null);
         fetchOnboardingUsers();
       } else {
@@ -613,14 +621,24 @@ export default function OnboardingControlCenter() {
                 Close Window
               </button>
 
-              <button
-                onClick={() => handleApproveAccount(selectedUser)}
-                disabled={actionLoading}
-                className="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl text-xs shadow-lg transition-all cursor-pointer flex items-center gap-2"
-              >
-                <UserCheck className="w-4 h-4" />
-                <span>{actionLoading ? "Processing Approval..." : "Final Clearance & Activate Account"}</span>
-              </button>
+              <div className="flex flex-wrap gap-2 justify-end">
+                <button
+                  onClick={() => handleApproveAccount(selectedUser)}
+                  disabled={actionLoading}
+                  className="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl text-xs shadow-lg transition-all cursor-pointer flex items-center gap-2"
+                >
+                  <UserCheck className="w-4 h-4" />
+                  <span>{actionLoading ? "Processing Approval..." : "Final Clearance & Activate"}</span>
+                </button>
+                <button
+                  onClick={() => handleApproveAccount(selectedUser, true)}
+                  disabled={actionLoading}
+                  title="Requires an audit reason. Missing checks are recorded as admin exceptions."
+                  className="px-5 py-2.5 bg-amber-600/20 hover:bg-amber-600/35 border border-amber-500/40 text-amber-200 font-bold rounded-xl text-xs transition-all cursor-pointer disabled:opacity-50"
+                >
+                  Manual Override & Activate
+                </button>
+              </div>
             </div>
 
           </div>
