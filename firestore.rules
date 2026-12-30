@@ -350,6 +350,11 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Private admin follow-up reminders. End users cannot read or change these records.
+    match /admin_reminders/{reminderId} {
+      allow read, write: if isAdmin();
+    }
+
     // Audit logs
     match /audit_logs/{logId} {
       allow read, write: if isSignedIn();
