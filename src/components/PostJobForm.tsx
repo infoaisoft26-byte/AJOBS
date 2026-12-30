@@ -332,7 +332,6 @@ export default function PostJobForm({ userId, userRole, userName, onJobPosted, o
                 <DollarSign className="absolute left-3 top-2.5 w-4 h-4 text-gray-500" />
                 <input
                   type="text"
-                  required
                   value={salary}
                   onChange={e => setSalary(e.target.value)}
                   placeholder="Optional — e.g. ₹50,000–₹70,000 per month"
