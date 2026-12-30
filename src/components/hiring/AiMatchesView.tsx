@@ -23,6 +23,7 @@ export default function AiMatchesView(_props: Record<string, unknown>) {
   const [selected, setSelected] = useState("");
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -44,7 +45,7 @@ export default function AiMatchesView(_props: Record<string, unknown>) {
     return () => {
       cancelled = true;
     };
-  }, [selected]);
+  }, [selected, refreshKey]);
 
   const box = "p-6 rounded-3xl bg-[#17111F]/80 border border-purple-500/20 text-sm text-slate-400";
 
@@ -55,7 +56,8 @@ export default function AiMatchesView(_props: Record<string, unknown>) {
           <h2 className="text-xl font-black text-white">Recommended Candidates</h2>
           <p className="text-xs">Registered AIJOBS profiles matched on your job's required skills.</p>
         </div>
-        {result && result.jobs.length > 0 && (
+        <div className="flex items-center gap-2 flex-wrap">
+          {result && result.jobs.length > 0 && (
           <select
             aria-label="Job"
             value={result.jobId}
@@ -69,7 +71,16 @@ export default function AiMatchesView(_props: Record<string, unknown>) {
               </option>
             ))}
           </select>
-        )}
+          )}
+          <button
+            type="button"
+            onClick={() => setRefreshKey(value => value + 1)}
+            disabled={!result?.approved}
+            className="px-3 py-2.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 text-xs font-bold disabled:opacity-40"
+          >
+            Refresh 5 suggestions
+          </button>
+        </div>
       </div>
 
       {error ? (
@@ -83,7 +94,9 @@ export default function AiMatchesView(_props: Record<string, unknown>) {
       ) : result.matches.length === 0 ? (
         <div className={box}>No registered candidate profile matches this job yet.</div>
       ) : (
-        result.matches.map((match, index) => (
+        <>
+        <p className="text-[11px] text-slate-400">Showing {result.matches.length} real candidates selected from {result.qualifiedPoolSize || result.matches.length} skill-matched profiles. Refresh to get another randomized shortlist. Contact details remain protected.</p>
+        {result.matches.map((match, index) => (
           <div key={index} className={`${box} space-y-2`}>
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -98,7 +111,8 @@ export default function AiMatchesView(_props: Record<string, unknown>) {
               </p>
             )}
           </div>
-        ))
+        ))}
+        </>
       )}
     </div>
   );
