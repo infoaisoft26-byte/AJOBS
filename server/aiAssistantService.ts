@@ -176,6 +176,7 @@ export async function buildAssistantContext(db: any, uid: string | null, role: s
     let resumeUploaded = false;
     let atsScore: number | null = null;
     const applications: any[] = [];
+    const offers: any[] = [];
     const interviews: any[] = [];
     const availableJobs: any[] = [];
 
@@ -227,6 +228,29 @@ export async function buildAssistantContext(db: any, uid: string | null, role: s
       console.warn("[AIAssistant] Error loading candidate applications:", err?.message);
     }
 
+    // Candidate Offer Letters — only the signed-in candidate's own records.
+    try {
+      const offersSnap = await db.collection("offers").where("candidateId", "==", uid).limit(10).get();
+      offersSnap.forEach((doc: any) => {
+        const o = doc.data() || {};
+        offers.push({
+          offerId: o.id || doc.id,
+          applicationId: o.applicationId || "",
+          jobTitle: o.jobTitle || "",
+          companyName: o.companyName || "",
+          designation: o.designation || "",
+          annualCtc: o.annualCtc || "",
+          joiningDate: o.joiningDate || "",
+          offerValidUntil: o.offerValidUntil || "",
+          status: o.status || "Unknown",
+          releasedAt: o.releasedAt || "",
+          releasedBy: o.releasedBy || ""
+        });
+      });
+    } catch (err: any) {
+      console.warn("[AIAssistant] Error loading candidate offer letters:", err?.message);
+    }
+
     // Candidate Interview Sessions
     try {
       const intSnap = await db.collection("interview_sessions").where("candidateId", "==", uid).limit(5).get();
@@ -270,6 +294,7 @@ export async function buildAssistantContext(db: any, uid: string | null, role: s
     contextLines.push(`- Preferred Locations: ${JSON.stringify(preferredLocations)}`);
     contextLines.push(`- Resume Status: ${resumeUploaded ? "Uploaded" : "Not uploaded yet"}${atsScore ? ` (ATS Score: ${atsScore}/100)` : ""}`);
     contextLines.push(`- Real Applications in Database (${applications.length}): ${JSON.stringify(applications)}`);
+    contextLines.push(`- Candidate's Own Released Offer Letters (${offers.length}): ${JSON.stringify(offers)}`);
     contextLines.push(`- Scheduled Interviews (${interviews.length}): ${JSON.stringify(interviews)}`);
     contextLines.push(`- Live Matching Jobs Available (${availableJobs.length}): ${JSON.stringify(availableJobs)}`);
 
