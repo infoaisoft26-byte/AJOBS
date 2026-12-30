@@ -219,7 +219,7 @@ export default function PostJobForm({ userId, userRole, userName, onJobPosted, o
             <span>Create New Job Vacancy</span>
           </h2>
           <p className="text-xs text-gray-400 mt-1">
-            Complete the job details in a familiar, structured format. Salary is optional. New jobs are <strong className="text-amber-400">Pending Approval</strong> state.
+            Complete the job details in a familiar, structured format. Salary is optional. New jobs start in <strong className="text-amber-400">Pending Approval</strong> status.
           </p>
         </div>
         {onCancel && (
