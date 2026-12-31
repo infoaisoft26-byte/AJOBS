@@ -219,6 +219,58 @@ export default function LandingPage({ setActiveView, onOpenCompanyPage, onSelect
 
       <TrustStrip />
 
+      {/* Employer hiring entry point — keeps the existing hiring and authentication flow. */}
+      <section className="relative overflow-hidden bg-[#07152F] py-16 sm:py-20 text-white">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-cyan-200">
+              <Building2 className="h-4 w-4" /> AIJOBS for employers
+            </span>
+            <h2 className="mt-5 max-w-2xl text-3xl font-black tracking-tight sm:text-5xl">
+              Hiring talent? <span className="text-cyan-300">Your next great hire starts here.</span>
+            </h2>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+              Publish your job requirements, reach relevant candidates and manage applications from your AIJOBS hiring workspace.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <button
+                onClick={() => onOpenCompanyPage ? onOpenCompanyPage("employers") : setActiveView("employer-landing")}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-6 text-sm font-extrabold text-[#07152F] shadow-xl shadow-black/20 transition hover:-translate-y-0.5 hover:bg-cyan-50"
+              >
+                Post a Job <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => onOpenCompanyPage ? onOpenCompanyPage("employers") : setActiveView("employer-landing")}
+                className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-white/20 bg-white/[0.06] px-6 text-sm font-bold text-white transition hover:bg-white/10"
+              >
+                Explore hiring solutions
+              </button>
+            </div>
+            <p className="mt-4 text-xs text-slate-400">For employers, recruiters and hiring consultancies.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-[26px] border border-white/10 bg-white/[0.06] p-5 shadow-2xl backdrop-blur">
+              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-400/15 text-cyan-200"><Briefcase className="h-5 w-5" /></div>
+              <h3 className="mt-4 text-base font-extrabold">Create job openings</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Add role, location, work mode, experience, salary and required skills.</p>
+            </div>
+            <div className="rounded-[26px] border border-white/10 bg-white/[0.06] p-5 shadow-2xl backdrop-blur sm:translate-y-8">
+              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-cyan-400/15 text-cyan-200"><ShieldCheck className="h-5 w-5" /></div>
+              <h3 className="mt-4 text-base font-extrabold">Manage applicants</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Review applications and follow hiring progress in one workspace.</p>
+            </div>
+            <div className="rounded-[26px] border border-white/10 bg-white/[0.06] p-5 shadow-2xl backdrop-blur sm:col-span-2">
+              <div className="flex items-start gap-4">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-indigo-400/15 text-indigo-200"><Sparkles className="h-5 w-5" /></div>
+                <div><h3 className="text-base font-extrabold">A clearer hiring workflow</h3><p className="mt-2 text-sm leading-6 text-slate-300">Keep job details, candidate conversations and application updates connected to your hiring process.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
