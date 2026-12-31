@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" role="img" aria-labelledby="title desc">
+<title id="title">Happy New Year 2027 — AIJOBS Family</title><desc id="desc">A midnight navy and gold New Year celebration with colourful fireworks.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#06142e"/><stop offset=".55" stop-color="#102b58"/><stop offset="1" stop-color="#030817"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fbbf24" stop-opacity=".24"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff4bd"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+</defs>
+<rect width="1600" height="620" fill="url(#bg)"/><circle cx="800" cy="250" r="520" fill="url(#glow)"/>
+<g fill="none" stroke-linecap="round" opacity=".95">
+ <g stroke="#facc15" stroke-width="5"><path d="M260 145v-70m0 140v70m-70-70h-70m140 0h70m-120-50-50-50m100 100 50 50m0-100 50-50m-100 100-50 50"/><circle cx="260" cy="145" r="18"/></g>
+ <g stroke="#fb7185" stroke-width="4"><path d="M1320 155v-95m0 190v95m-95-95h-95m190 0h95m-162-67-67-67m134 134 67 67m0-134 67-67m-134 134-67 67"/><circle cx="1320" cy="155" r="14"/></g>
+ <g stroke="#38bdf8" stroke-width="4"><path d="M1080 350v-55m0 110v55m-55-55h-55m110 0h55m-94-39-39-39m78 78 39 39m0-78 39-39m-78 78-39 39"/></g>
+ <g stroke="#a78bfa" stroke-width="4"><path d="M500 355v-50m0 100v50m-50-50h-50m100 0h50m-85-35-35-35m70 70 35 35m0-70 35-35m-70 70-35 35"/></g>
+</g>
+<g fill="#fef3c7"><circle cx="390" cy="90" r="4"/><circle cx="1180" cy="90" r="4"/><circle cx="940" cy="120" r="3"/><circle cx="680" cy="390" r="4"/><circle cx="1450" cy="360" r="3"/><circle cx="170" cy="420" r="3"/></g>
+<text x="800" y="205" text-anchor="middle" fill="#e0f2fe" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="9">AIJOBS FAMILY WISHES YOU</text>
+<text x="800" y="365" text-anchor="middle" fill="url(#gold)" stroke="#7c4a03" stroke-width="1.5" paint-order="stroke" font-family="Arial,sans-serif" font-size="150" font-weight="900" letter-spacing="3">HAPPY NEW YEAR</text>
+<text x="800" y="485" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="105" font-weight="900" letter-spacing="18">2027</text>
+<text x="800" y="555" text-anchor="middle" fill="#bae6fd" font-family="Arial,sans-serif" font-size="27" letter-spacing="2">New hopes • New beginnings • New opportunities</text>
+</svg>
