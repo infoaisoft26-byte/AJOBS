@@ -75,6 +75,28 @@ export default function CandidateHomeSection({
       {/* 2. TRUST STRIP */}
       <CandidateTrustStrip />
 
+      {/* 2027 New Year celebration — placed in the homepage component actually mounted by App.tsx. */}
+      <section
+        aria-label="AIJOBS Family Happy New Year 2027"
+        className="relative isolate overflow-hidden bg-[#06142e] px-3 py-7 sm:px-6 sm:py-10"
+      >
+        <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true"
+          style={{ backgroundImage: "radial-gradient(circle at 12% 22%, #facc15 0 2px, transparent 3px), radial-gradient(circle at 80% 28%, #fb7185 0 2px, transparent 3px), radial-gradient(circle at 52% 78%, #38bdf8 0 2px, transparent 3px)", backgroundSize: "100px 90px, 130px 120px, 160px 140px" }}
+        />
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-2xl border border-amber-300/30 shadow-[0_25px_80px_-30px_rgba(0,0,0,.75)] sm:rounded-[28px]">
+          <img
+            src="/new-year-2027.svg"
+            alt="Happy New Year 2027 — AIJOBS Family wishes you new hopes, new beginnings and new opportunities"
+            className="block h-auto w-full"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </div>
+        <p className="relative mt-4 text-center text-sm font-bold tracking-wide text-amber-100 sm:text-base">
+          🎆 Wishing the entire AIJOBS Family a joyful, successful and bright 2027! 🎇
+        </p>
+      </section>
+
       {/* 3. LIVE JOBS & RIGHT-SIDE REGISTRATION CTA */}
       <CandidateLiveJobs
         setActiveView={setActiveView}
